@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="aF26FC00a8Zjf903rOnKOp">
+<head data-page-node-id="SwhLOqNxq40BEQGqcrLG0z">
+<meta charset="UTF-8" data-page-node-id="kUX7LTYwrSZguYAzSETH4Z">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="2L8d2dX2Envf8XxvL1sFlb">
+<title>大寰机器人 · 手机行业销售培训手册（2026.09）</title>
+<style>
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --ink:#1c2733; --muted:#6c7a89;
+  --primary:#14508c; --primary-soft:#eaf2fb; --accent:#d9480f;
+  --accent-soft:#fdf0e9; --line:#e2e8f0; --ok:#1a7f5a; --warn:#b7791f;
+  --warn-soft:#fdf6e3;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  font-size:15px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1400px; margin:0 auto;}
+
+/* 侧栏 */
+nav{
+  width:250px; flex:0 0 250px; position:sticky; top:0; height:100vh;
+  overflow-y:auto; padding:28px 18px 40px; border-right:1px solid var(--line);
+  background:#fff;
+}
+nav .brand{font-size:15px; font-weight:700; color:var(--primary); line-height:1.4; margin-bottom:4px;}
+nav .brand small{display:block; font-weight:400; color:var(--muted); font-size:12px; margin-top:4px;}
+nav hr{border:0; border-top:1px solid var(--line); margin:16px 0 14px;}
+nav a{
+  display:block; padding:6px 10px; margin:2px 0; border-radius:6px;
+  color:var(--muted); text-decoration:none; font-size:13.5px; transition:.15s;
+}
+nav a:hover{background:var(--primary-soft); color:var(--primary);}
+nav a.sub{padding-left:24px; font-size:13px;}
+nav a.active{background:var(--primary); color:#fff; font-weight:600;}
+
+main{flex:1; min-width:0; padding:34px 46px 90px;}
+
+/* 头部 */
+header.hero{
+  background:linear-gradient(135deg,#14508c 0%,#1d6fb5 100%);
+  color:#fff; border-radius:14px; padding:34px 40px; margin-bottom:30px;
+}
+header.hero h1{margin:0 0 8px; font-size:29px; letter-spacing:.5px;}
+header.hero p{margin:0; opacity:.92; font-size:14.5px;}
+.hero-meta{margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;}
+.hero-meta span{
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25);
+  padding:4px 12px; border-radius:20px; font-size:12.5px;
+}
+
+h2{
+  font-size:22px; margin:46px 0 16px; padding-left:13px;
+  border-left:5px solid var(--primary); line-height:1.3;
+}
+h3{font-size:17.5px; margin:30px 0 12px; color:var(--primary);}
+h4{font-size:15.5px; margin:20px 0 8px; color:var(--ink);}
+p{margin:10px 0;}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:11px;
+  padding:22px 26px; margin:16px 0;
+}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+@media(max-width:1080px){.grid2,.grid3{grid-template-columns:1fr;} nav{display:none;} main{padding:24px 20px 60px;}}
+
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; background:#fff;}
+th{
+  background:var(--primary-soft); color:var(--primary); font-weight:600;
+  text-align:left; padding:10px 12px; border:1px solid var(--line); white-space:nowrap;
+}
+td{padding:9px 12px; border:1px solid var(--line); vertical-align:top;}
+tbody tr:nth-child(even){background:#fafbfd;}
+td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+
+.src{
+  display:inline-block; font-size:11px; color:var(--muted); background:#eef1f5;
+  border:1px solid #dde3ea; border-radius:4px; padding:0 5px; margin-left:5px;
+  vertical-align:2px; white-space:nowrap; font-weight:600;
+}
+.src.kb{background:#eaf5ef; border-color:#cfe8dc; color:#1a7f5a;}
+
+.tag{
+  display:inline-block; font-size:12px; padding:2px 9px; border-radius:20px;
+  background:var(--primary-soft); color:var(--primary); margin-right:6px; font-weight:600;
+}
+.tag.ae{background:#eaf2fb; color:#14508c;}
+.tag.me{background:#fdf0e9; color:#d9480f;}
+.tag.te{background:#eaf5ef; color:#1a7f5a;}
+
+.note{
+  border-left:4px solid var(--primary); background:var(--primary-soft);
+  padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;
+}
+.warn{
+  border-left:4px solid var(--warn); background:var(--warn-soft);
+  padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;
+}
+.warn b{color:var(--warn);}
+
+.kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0;}
+.kpi div{
+  background:#fff; border:1px solid var(--line); border-radius:10px;
+  padding:16px 12px; text-align:center;
+}
+.kpi b{display:block; font-size:24px; color:var(--primary); line-height:1.25;}
+.kpi span{font-size:12.5px; color:var(--muted);}
+@media(max-width:1080px){.kpi{grid-template-columns:repeat(2,1fr);}}
+
+.case{border:1px solid var(--line); border-radius:12px; margin:24px 0; overflow:hidden; background:#fff;}
+.case-hd{
+  background:linear-gradient(90deg,#14508c,#2a7cc0); color:#fff;
+  padding:14px 24px; font-size:18px; font-weight:700;
+}
+.case-hd small{font-weight:400; opacity:.85; font-size:13px; margin-left:10px;}
+.case-bd{padding:6px 24px 24px;}
+
+.flow{display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin:16px 0;}
+.flow div{
+  flex:1; min-width:150px; background:#fff; border:1px solid var(--line);
+  padding:12px 14px; position:relative;
+}
+.flow div:not(:last-child){border-right:0;}
+.flow div b{color:var(--primary); display:block; font-size:13.5px; margin-bottom:3px;}
+.flow div span{font-size:12.5px; color:var(--muted);}
+.flow div:after{
+  content:"›"; position:absolute; right:-9px; top:50%; transform:translateY(-50%);
+  color:var(--primary); font-size:20px; background:var(--bg); border-radius:50%;
+  width:18px; height:18px; line-height:16px; text-align:center; z-index:2;
+}
+.flow div:last-child:after{display:none;}
+
+ul,ol{margin:8px 0 8px 4px; padding-left:20px;}
+li{margin:5px 0;}
+
+.spec{font-size:13.5px; color:var(--muted); margin:0;}
+
+footer{
+  margin-top:60px; padding-top:20px; border-top:1px solid var(--line);
+  font-size:12.5px; color:var(--muted);
+}
+@media print{
+  nav{display:none;} main{padding:0;} body{background:#fff;}
+  .case,.card,table{break-inside:avoid;}
+}
+</style>
+</head>
+<body data-page-node-id="EQultHrX4xVyYnlCpNGpf8">
+<div class="wrap" data-page-node-id="VWmAYagYjicFdoRFJoZR0m">
+
+<nav data-page-node-id="bS6eGKTgLVxKuT7yibpPnv">
+  <div class="brand" data-page-node-id="L6pX14ggP8mu9FqcjwArVq">大寰机器人 · 手机行业<br data-page-node-id="LKt4RrGN5qqxTeG7egUmbA">销售培训手册
+    <small data-page-node-id="Nfef9dBBElSJoCnz0jh6Dc">版本 2026.09 ｜ 内部资料</small>
+  </div>
+  <hr data-page-node-id="OfnHaZX9KB56mIwpH8eGw9">
+  <a href="#s0" data-page-node-id="gZf31scz1O9Aki8XVtfONO">如何使用本手册</a>
+  <a href="#s1" data-page-node-id="9HAd7gD718MpPvljWXzkAz">1. 市场窗口与机会</a>
+  <a href="#s2" data-page-node-id="tTWspcgtM8LHDi75Ty29DW">2. 痛点：最后 1mm</a>
+  <a href="#s3" data-page-node-id="27Bm47jDqJ2Z6LqCUpNT8O">3. 产品线地图</a>
+  <a href="#s4" data-page-node-id="47pWMAU0m384hEv4gNS5uh">4. 手机工艺地图</a>
+  <a href="#s5" data-page-node-id="ElQUakUHIW8UafZrQpCkBr">5. 四大案例详解</a>
+  <a href="#s5-1" class="sub" data-page-node-id="lv0BJowPUfO1JVmFKOH2k1">案例一 BTB 自动扣合</a>
+  <a href="#s5-2" class="sub" data-page-node-id="Od0vpjIb0yTfk4pJsGGZER">案例二 C 口插拔老化</a>
+  <a href="#s5-3" class="sub" data-page-node-id="ZCRKyffGDUUOSZ1mVhSRNB">案例三 中框铁片掰料</a>
+  <a href="#s5-4" class="sub" data-page-node-id="cDaWrgKyQAPRI4r7RbEHMn">案例四 充电口组装</a>
+  <a href="#s6" data-page-node-id="buC00Nnwwp7sYiEbvSx7lJ">6. 选型速查表</a>
+  <a href="#s7" data-page-node-id="CSzkbivLQ8lunQ73JNWy0t">7. 方案配置方法论</a>
+  <a href="#s8" data-page-node-id="A51ndadFgkWPdBJn4FLdV6">8. 型号口径核验</a>
+  <a href="#s9" data-page-node-id="sACJUVBYDWKU3CccWgOOh6">9. 附录 · 术语与来源</a>
+</nav>
+
+<main data-page-node-id="e7aoopQzLYtmUmu2oczJMl">
+
+<header class="hero" data-page-node-id="eA23G4itGpmNrJhDwAX54C">
+  <h1 data-page-node-id="rlH0Pcam4QQZOuuX8X1GQr">大寰机器人 · 手机行业销售培训手册</h1>
+  <p data-page-node-id="YLyFYzDDJg9DiARQ4sZxgs">面向有经验的销售：不重复基础概念，聚焦「手机厂哪些工位能卖、卖什么型号、凭什么赢、怎么复制」。</p>
+  <div class="hero-meta" data-page-node-id="Gv5iToo3bQlfmoFmnKQR3B">
+    <span data-page-node-id="zWXgxvVIERqhpka1kAVPkF">编制日期：2026-09-07</span>
+    <span data-page-node-id="Kd6T7B4BTfN2egLuJMp4ep">主源：附件 PPT《大寰机器人-手机行业方案思路.202607.pptx》（61 页）</span>
+    <span data-page-node-id="3uPslkNgcFBIecFZKtjb9p">辅源：DH_DataBase 知识库（59 页 wiki / 选型手册 / 性能测试）</span>
+  </div>
+</header>
+
+<!-- ============ 0 ============ -->
+<h2 id="s0" data-page-node-id="JQp0N1Z0P2yMjD4UjpCTuE">如何使用本手册</h2>
+<div class="card" data-page-node-id="ML4AAcpKOBigiFoYtIcXvK">
+  <h4 style="margin-top:0" data-page-node-id="t9MKI3Y5NCIB87n3gGEUt9">引用标记规则</h4>
+  <p data-page-node-id="JX6Ie8Pl3n6UaGIpaiU5sG">正文所有关键数据都带来源标记，便于你回溯和对客户举证：</p>
+  <ul data-page-node-id="20vAHAuVAHT19MEEBLzDM7">
+    <li data-page-node-id="iDAhnYg3FpP2iWtPxXBuv4"><span class="src" data-page-node-id="KiiiWF1WrlFvLotSt3gEV0">P28</span> = 附件 PPT 第 28 页</li>
+    <li data-page-node-id="b4nwBnjubaZAXkAKDnMtIh"><span class="src kb" data-page-node-id="8Tm1dwBtdhznKrFe8koJiq">KB·entity-电爪</span> = 知识库 wiki 页面（<code data-page-node-id="PpXAGwoBZazV3gdj0gVr58">D:\AI\DH_DataBase\wiki\</code>）</li>
+    <li data-page-node-id="hC3CvuJSH8e7FNBXVCZwhI"><span class="src kb" data-page-node-id="sWU0aSc8ujn3meByehOmB0">KB·性能测试-直驱</span> = 知识库实测数据页</li>
+  </ul>
+  <div class="warn" data-page-node-id="Z0PVxdA1diaSzknpGccgZZ">
+    <b data-page-node-id="miDeWCHSGU9a0OLJaPAzq4">⚠️ 黄色框 = 存疑 / 口径冲突 / 知识库未收录。</b>这类数据<b data-page-node-id="BXl1KZ9UvipDVU4BDr0DAF">不要直接对客户承诺</b>，须先向研发或产品确认。
+    本手册第 8 章做了集中汇总，建议先看一遍。
+  </div>
+  <p class="spec" data-page-node-id="GjPUJJOViSbGvvTAGZS5rs">阅读建议：第 1–4 章用于建立「客户工艺—我方产品」的映射直觉；第 5 章是主战场，四个案例直接对应四种谈单路径；第 6 章在现场选型时当速查卡用。</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1" data-page-node-id="UGvf7KXNUgWBrTQk9Do48Y">1. 市场窗口与机会</h2>
+
+<h3 data-page-node-id="f4cJMVLiVG9da8H2z4rb6x">1.1 行业大盘：触底反弹，产能与设备投资同步回暖</h3>
+<table data-page-node-id="jAFuPnmz8U7m2ERCeocipz">
+  <thead data-page-node-id="p383UTjRj2tSW1zcNJ1Z5N"><tr data-page-node-id="oEdQ3lew6cdGu0os1UVUry"><th data-page-node-id="Aojzwkd4HtCkr8M8hOsrAi">指标</th><th class="num" data-page-node-id="Ygor5DaITY9K7PIjE9sNwH">数值</th><th data-page-node-id="lMy3oDjhBtm2Abam2fHISO">口径 / 来源</th></tr></thead>
+  <tbody data-page-node-id="KcbkQEKRKTCwA9g8UZxBgk">
+    <tr data-page-node-id="GxAPYx7prlGLalZgpek9vp"><td data-page-node-id="Cl0vh0PSVjD6K6iBb8fvyj">2024 全球智能手机出货量</td><td class="num" data-page-node-id="ZjYvXNXcGYlBq0WnyHlaID">12.4 亿部，同比 +6.4%</td><td data-page-node-id="8Q4pRGIE3ZYsSPQFo7KFrQ">连续两年下滑后强劲反弹<span class="src" data-page-node-id="B0Fb9XqJEidKdWrrtrKpVC">P13</span><span class="src" data-page-node-id="SlxFXGkFIu1lt3foA1DRnD">IDC</span></td></tr>
+    <tr data-page-node-id="8AgOiW72D2aI1UGFuGuqN5"><td data-page-node-id="L46iPF6UII6N4zRVdCIH2G">2024 中国市场出货量</td><td class="num" data-page-node-id="zxLoOmwHpd7vFeXQZBKH4r">约 2.86 亿部，同比 +5.6%</td><td data-page-node-id="ySrRsvWWHz4991VlYX3fgm">三年来首次年度正增长<span class="src" data-page-node-id="Of4OUjkYj4UhdaqLKnojLd">P13</span><span class="src" data-page-node-id="2L9AXvdmoFYkJJp3MaOrHA">工信部</span></td></tr>
+    <tr data-page-node-id="BfM8YbipoH8MqhyDTJvrFD"><td data-page-node-id="KD1ro8At87efpca7yB8Kny">2025 全年生产数</td><td class="num" data-page-node-id="7TGJTxlEgtBU7bHMyzQ0Nf">约 12.54 亿部，年增 2.5%</td><td data-page-node-id="UN8v9An3OQrSE8N2jaIzf6">上半年受中国补贴政策拉动、下半年传统旺季<span class="src" data-page-node-id="C6FKOmyQg28g25aV3aCvH9">P14</span><span class="src" data-page-node-id="4Y2klHxzmEoXChGUOeJPNg">TrendForce</span></td></tr>
+    <tr data-page-node-id="4BaZt84lcJbvEEfr1bIHS3"><td data-page-node-id="n9utTqaEU3N20NmdVkEvwu">2026 走势</td><td colspan="2" data-page-node-id="TY2BZDTKuNMf69KAMW8Xvl">存储器价格飙涨 → 手机成本骤增<span class="src" data-page-node-id="CPlkIm0xKjgH62XST7OIzz">P14</span><span class="src" data-page-node-id="dS38Bt8hhSIZoq5btS5M6b">TrendForce</span>。<b data-page-node-id="gCsar0GP3AatLopj7q49Ez">推论（非 PPT 原文，属我方判断）：成本压力会反向推动厂商在制造端找降本空间，电动化替代是其中一条。</b></td></tr>
+  </tbody>
+</table>
+<div class="warn" data-page-node-id="SpG9g6ShT2VRCQBIiR0V7q">
+  <b data-page-node-id="W4u88MP0fIlOfthcRTS6hg">⚠️ PPT 内部口径冲突（务必注意）：</b>第 13 页与第 14 页是<b data-page-node-id="367MpSHbu41C11rrm564N3">同一标题页的两个版本</b>，一页写「2024 年…强劲反弹」（12.4 亿 / IDC），另一页写「2025 年…强劲反弹」（12.54 亿 / TrendForce），且 12.4 与 12.54 的统计口径（出货量 vs 生产数）也不同。
+  对客户引用时<b data-page-node-id="jgzHZQrJsaGt1FcVEolU5W">请二选一并同时报出来源和年份</b>，不要混用。
+</div>
+
+<h3 data-page-node-id="nQbfnxTAcDD1w9Jwl9XHau">1.2 为什么客户现在愿意谈：三大压力 → 三个销售抓手</h3>
+<div class="grid3" data-page-node-id="hwgFo8LcAk9imJ4UN6GpW4">
+  <div class="card" style="margin:0" data-page-node-id="R8cKGgkNg2Ms0V06vRd1Tj">
+    <h4 style="margin-top:0" data-page-node-id="QK1G77HlGArrZftI19olUw">生产效率低</h4>
+    <p class="spec" data-page-node-id="DvtU30uDzCIwEZVG8bh4nB">人工 + 刚性自动化为主，节拍卡在装配/测试工位。</p>
+    <p data-page-node-id="7SqiFzKDirKNzqvXVGyOqO"><b data-page-node-id="pZROle3aeUWsAhPy28qawk">抓手：</b>可量化节拍数据（见 5.1 / 5.2），谈「单工位省多少秒 → 全线省多少人」。</p>
+  </div>
+  <div class="card" style="margin:0" data-page-node-id="laq1Ow4rEuglaMWJFQRtqp">
+    <h4 style="margin-top:0" data-page-node-id="Tv8skPt9S9UXhBZEriiXf5">质量控制难</h4>
+    <p class="spec" data-page-node-id="u0ubxm2jRknOGmRwC9y3yK">产品更新快、定制化强，一致性靠人，波动大。</p>
+    <p data-page-node-id="0DFGIprTevbk992oDWnUVo"><b data-page-node-id="Vzb5UTGPOKgq2SC3uLh3CO">抓手：</b>力-位移曲线全追溯（见 5.1 / 5.2），谈「从抽检变全检、不良可回溯」。</p>
+  </div>
+  <div class="card" style="margin:0" data-page-node-id="JGRn79AJQDBE2VKjJlAudE">
+    <h4 style="margin-top:0" data-page-node-id="X7WtyraFg1IsA5QlWbB7F4">成本压力大</h4>
+    <p class="spec" data-page-node-id="9CDVuV2irfyaj2VzWTxYBS">人力成本上升 + 招工难。</p>
+    <p data-page-node-id="hbUTkW5UFxTyUBbJVAHNRp"><b data-page-node-id="ke9nUkW4V8fBEWuOHbOslU">抓手：</b>机器替人 + 能耗下降（气→电），谈投资回收期。</p>
+  </div>
+</div>
+<p class="spec" data-page-node-id="WmZ5HaSqDfBXGkD7Q0aUVh">上述三大痛点原文见 <span class="src" data-page-node-id="qVyyVvIW37KGNs0Jl2K9j8">P16</span>；PPT 给出的对应价值主张是「灵活调整生产节奏 / 提升产品一致性 / 综合成本优化」。</p>
+
+<h3 data-page-node-id="EmdLl6KyeDfUoEpg6PdCtO">1.3 我方可引用的客户价值量化（PPT 口径，来源为大寰自述）</h3>
+<div class="kpi" data-page-node-id="SdMK9wucsayak8iZDVtTcJ">
+  <div data-page-node-id="lCBpwsHm1XgNtsnQ1deBed"><b data-page-node-id="3e2eRVKOUcp41UM61XyCZM">80%</b><span data-page-node-id="i5h1Ad0zawoFaeKlMDh23d">减少能源消耗</span></div>
+  <div data-page-node-id="Bor3xZDtWlpVsgLqpCrveA"><b data-page-node-id="5NMs5pyUUCTP9JCAuI8BTH">50%</b><span data-page-node-id="Yfh9xoE7nLFPaDeandrCx4">故障率降低</span></div>
+  <div data-page-node-id="h2ZS82vDKEWsig37V46vph"><b data-page-node-id="nrJm9VHc8ssE78PWwjGslq">30%</b><span data-page-node-id="siohMVECGhi52lDn3tUIAN">降低成本</span></div>
+  <div data-page-node-id="yCN384Rih3QANSzYBvdB3H"><b data-page-node-id="c5xHPnRFEbp0NY2Md9tgYB">15%</b><span data-page-node-id="3h5NMbGCYRVYHsgKujj0BU">提高生产效率</span></div>
+  <div data-page-node-id="czjMOmFXMSIw6KYU5DHKpK"><b data-page-node-id="HPXKaGjGA25vsqrP8EtiVN">15–20%</b><span data-page-node-id="jJEB4fP1Y6EPnx7B8HHwXm">减少碳排放</span></div>
+  <div data-page-node-id="WKKMfH8wyYdq4hhFFZ4DUw"><b data-page-node-id="ckSR5hcUvrw5aYd923ccL3">30–40%</b><span data-page-node-id="DWuaSV1P4hBjoOWWy8tx3R">智能数据驱动的优化潜力</span></div>
+  <div data-page-node-id="BaHUCIH0ypwVsJZ36cDvGW"><b data-page-node-id="9i2SjqmqNHQxpMP9O1fGTC">5–10</b><span data-page-node-id="a2zFL7Mvah9S1nzkjZ0Z3T">使用寿命延长 ⚠️单位不明</span></div>
+  <div data-page-node-id="8SJi4tix9cZxLcH4BiBBtq"><b data-page-node-id="bEOPA3VHylXFdo9d3BMfE7">0.2%</b><span data-page-node-id="4EpPnn59P6VoXUivuwtDvU">安全事故发生率降至 ⚠️表述不全</span></div>
+</div>
+<div class="warn" data-page-node-id="FjHeYZMePAKvAAHAuGIsPL">
+  <b data-page-node-id="BUeQBAhGofQTAEFCjw1W1F">⚠️ 以上 8 项均为 PPT 第 56 页的企业自述口径，未标注测算方法、基准线与样本。</b>
+  建议用法：<b data-page-node-id="4PxJHsZbg1DihUSzkLFhBY">只讲趋势、不讲绝对值</b>；客户追问时说明是「行业应用统计经验值，具体按线体测算」，不要当成合同承诺。
+  「5–10 使用寿命延长」原页未写单位（年 / 倍 / 万次均有可能），「0.2% 将安全事故的发生率降低不到」原句语法不完整，<b data-page-node-id="r0cimN8rXuXCfV6iKSBRAy">两项均未确认，暂不外引</b>。
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2" data-page-node-id="ux1FsWt3dxBXZ32T5v4LY7">2. 痛点拆解：我们卖的是「最后 1mm」</h2>
+
+<div class="card" data-page-node-id="eWPzUuYDCBMWfUdY3LI3sJ">
+  <p data-page-node-id="o1vmKm58olSDIV8TL9FAyD">手机制造正在从「传统人工制造」向「智能制造」深度转型<span class="src" data-page-node-id="YwujMmyGSmxyXKjp917mpW">P16</span>。大寰在其中的定位是：<b data-page-node-id="LB6I3QZQOLSvs4IjAGSUlc">智能电动末端执行器，解决装配与测试环节"最后 1mm"的精度与力控难题</b><span class="src" data-page-node-id="zt7w1MRvJVGK6CFeJOrAvI">P17</span>。</p>
+  <p data-page-node-id="ZFx5plJQHux1VAz3B9DbLm">按工程段拆解，价值点各不相同——这是你和客户 ME / AE / TE 不同角色对话时的切入口：</p>
+  <table data-page-node-id="E4rXIyG56oDVAcBukWPo9M">
+    <thead data-page-node-id="OOdPURDFFyydMnOBbFvT0B"><tr data-page-node-id="7rxgHoQBGJO4AgMGKV8b0X"><th data-page-node-id="UEDKXONjeQCZ7oRSaD25zO">工程段</th><th data-page-node-id="QVhFPMSzY1dDnrNVGWJVF4">全称</th><th data-page-node-id="zS0092Ek8qwvq1kiu6HqJ6">典型动作</th><th data-page-node-id="XWkn2oBBH2yGyCvdzbwR5X">我方解决的关键难题</th></tr></thead>
+    <tbody data-page-node-id="A2KwWZqz9UR9c148uIrplD">
+      <tr data-page-node-id="oHHJ9DLKuYPmi40ZkpiPan"><td data-page-node-id="fHf1EDw54KVZ66JjrNXUEz"><span class="tag me" data-page-node-id="EMpKmL6iAZx2pSw6eWqT2c">ME</span></td><td data-page-node-id="1cQze6Pque0PqVo9YJY1E1">制造工程</td><td data-page-node-id="JFXrQEjdC3CujECSH9GcQh">结构件加工、掰料、焊接前处理</td><td data-page-node-id="YntcAuMI1Hh0oQzbU0JZta">精确的力控 + 高重复精度，控制加工微小误差</td></tr>
+      <tr data-page-node-id="FSGMHAXVeMgBtBGqqbBw9V"><td data-page-node-id="imEtgm1sTR17LGvW0MEYFX"><span class="tag ae" data-page-node-id="cZ5SFUOhnWZyRWEi2FlohQ">AE</span></td><td data-page-node-id="5Wm2t8OXMyc1mv4L8BXMEE">装配工程</td><td data-page-node-id="4VJlshQO7mADfE34ooDdf8">BTB 扣合、充电口组装、保压</td><td data-page-node-id="VB93wLAKy82KqrsqNgNQHD">同上；软着陆防损伤，力-位曲线防虚扣</td></tr>
+      <tr data-page-node-id="qY985Pi7FTB6fPOlxC0nwB"><td data-page-node-id="33Os4iIBFAAp3uiWQv2uoC"><span class="tag te" data-page-node-id="nKgfdKDvTPk752QB7NSSDK">TE</span></td><td data-page-node-id="hinz0UeumvEFfrOTf6fqm7">测试工程</td><td data-page-node-id="7UsFDkaAtQHK9Vc5sreIY1">接口插拔老化、按键寿命、芯片贴压</td><td data-page-node-id="IsUnFSrA8h7Jaw4G6IG8uY">高效精准测试，提升功能稳定性与一致性，数据可追溯</td></tr>
+    </tbody>
+  </table>
+  <p class="spec" data-page-node-id="BQ9WiUGVT7vJWGVIAJPavN">来源：<span class="src" data-page-node-id="zxbZldMpaWpYEFqhIBg0aZ">P17</span>（ME/AE/TE 三段划分与价值表述）。</p>
+</div>
+
+<h3 data-page-node-id="TrjRG8Ux0OfD4HADRI4HgF">2.1 气动 → 电动的替换逻辑（电替气）</h3>
+<p data-page-node-id="6ptRkZWKTdrHKcUZ9pL1Lb">这是手机行业最容易成交的一条路径，因为客户原有方案几乎都是「气缸 + 伺服转台 / 步进」。<b data-page-node-id="yHtHpPx6SoN7nIeP8l3fQz">谈单时按这四条打</b>：</p>
+<table data-page-node-id="roC2GdQwSiXiFbKbfQDpJQ">
+  <thead data-page-node-id="Hiabu1p6tZnkS8h8nU04wQ"><tr data-page-node-id="IsiWri03SN4jEUE35cszho"><th data-page-node-id="Dsk3oFDHyQcAmgyKP2EuAB">维度</th><th data-page-node-id="pPX0FxuqllXjMFl5S5BFDk">传统气动 / 步进方案</th><th data-page-node-id="PpGphcCh134DnLqlV78PFD">大寰电动执行器</th></tr></thead>
+  <tbody data-page-node-id="QFVA1yLqX8c7wtxoVayIk8">
+    <tr data-page-node-id="xSaiiOqKFAMidPAvQGbmBz"><td data-page-node-id="Yy6DXLJ7UVZ6b4YJ8l82lS">力控</td><td data-page-node-id="MFMD246lXtDQlKuXQaqxJj">只有开关量，力不可调，靠调压阀粗调</td><td data-page-node-id="Sv0zb9a8LImy2lAT8bZnEL">力连续可编程（保压、软着陆），精度到 g / N 级</td></tr>
+    <tr data-page-node-id="cKWzxztXvUYS8UyogV36tH"><td data-page-node-id="GdSAIF46FOXyuo71NRgtE8">位置</td><td data-page-node-id="CXztsP5NpKE1UAaV5QoyqE">靠机械限位，换型要调机</td><td data-page-node-id="4Mv8CCmUCTPfgNNdEzpFLD">位置可编程，换型只改程序</td></tr>
+    <tr data-page-node-id="4LvMSLx5vzh73ALVxBDhke"><td data-page-node-id="zZ7rrIDJ0F2xYSySMm7GeZ">数据</td><td data-page-node-id="akkAVFL11Up1agU6139qlV">无过程数据，无法追溯</td><td data-page-node-id="VavaVpK51DcHspThji2eZx">力-位移曲线实时反馈，可存本地 / 上云<span class="src" data-page-node-id="WUNA8sw6zcxpc5YDNBrfIr">P42</span></td></tr>
+    <tr data-page-node-id="AxUgm7Y0FXAfujdjDShgvs"><td data-page-node-id="ppl12DWpxcdYOKOgZFjvWp">结构</td><td data-page-node-id="m8k0UUUVr7lnefzCC9F3iY">气缸 + 转台 + 传感器，复杂、占空间</td><td data-page-node-id="cjaj2kp8oaf9WFrSCR1mp3">夹持+旋转一体，简化结构<span class="src" data-page-node-id="kp8uwWzNly3ysqcGerFLfA">P48</span></td></tr>
+  </tbody>
+</table>
+<p class="spec" data-page-node-id="KE159LHOAawzEWXBGoA67a">典型案例支撑：案例三（RGI-100-14 替代「气动夹爪 + 伺服旋转台」）<span class="src" data-page-node-id="EiXRkO8MbHbktTvSkscMlc">P46-47</span>；案例二（替代气缸/步进驱动的插拔机构）<span class="src" data-page-node-id="CTAubO1GGcsuMR7RCdYELE">P40</span>。</p>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3" data-page-node-id="Uy3qfhzZ8DYKTYEbCYNeVI">3. 产品线地图（手机行业相关）</h2>
+<p data-page-node-id="2SAsOFxuP1ABz2j8BhlfHh">PPT 第 18 页给出大寰面向多场景的完整末端执行方案：<b data-page-node-id="fdbLWPtEmUW9UvonyqMwzn">电动夹爪、伺服电缸、音圈执行器、驱动器、智能电动螺丝批、iFM 智能柔性运动系统、DH-5-6 灵巧手</b>。其中<b data-page-node-id="LdlosaTDJ8rZvEGGjGitXX">前三类 + 驱动器是手机行业的出货主力</b>，下面按知识库口径展开。</p>
+
+<div class="grid3" data-page-node-id="7hXHZpDGFA12mxEIpfjdsN">
+  <div class="card" style="margin:0" data-page-node-id="MisuH2QyD6GYc0aSHmR51K">
+    <h4 style="margin-top:0" data-page-node-id="lpbY8qZ6k9WeqcLyWBi6AP">电动夹爪</h4>
+    <p class="spec" data-page-node-id="bPHN09XhTzkmHAkjcdlGHz">夹持 / 旋转 / 定心，驱控一体，Modbus RTU + IO 标配。</p>
+    <ul style="font-size:13.5px" data-page-node-id="rUKCT2frlGVwGvhugRpoAN">
+      <li data-page-node-id="WsRAJa1gO0UloWM6m9wEZa">工业平行：PGE / PGEA / PGSE / PGC / PGIA / PGHL</li>
+      <li data-page-node-id="jMtS7pRMNFWQ4EsDy8L3pB">工业旋转：RGI / RGIC / RGD</li>
+      <li data-page-node-id="OFm8VB0CuFVeHFfrDssG7q">三指对心：CGE / CGI / CGC</li>
+      <li data-page-node-id="ao9Oep6ZPbZBxBDsKMVXzX">关节 / 灵巧手：AG 系列 / DH-3 / DH-5-6</li>
+    </ul>
+    <p class="spec" data-page-node-id="2rncMYR2FcEmMxwecDhWHM">力重复精度最高 <b data-page-node-id="1HuEbdoHcSFOulDUnSkgAo">0.1N</b>；位置重复精度最高 <b data-page-node-id="80u9I7yKmKhvUz89rCxfBY">±0.02mm</b><span class="src kb" data-page-node-id="lEPXOyqjhZvw6ZmLqV6Fiv">KB·entity-电爪</span></p>
+  </div>
+  <div class="card" style="margin:0" data-page-node-id="TpyEyjDH2nY8t1Fpjp98nJ">
+    <h4 style="margin-top:0" data-page-node-id="UBmzVCOraOE8pWFd6UTbPT">伺服电缸</h4>
+    <p class="spec" data-page-node-id="D8IcSVM4xjQ92Mn3dOOuOs">微型伺服电缸（伺服电机+滚珠丝杆+直线导轨），替气缸。</p>
+    <ul style="font-size:13.5px" data-page-node-id="MK0FampqnicA8YIrYlu3Fc">
+      <li data-page-node-id="kAKxUNhOMe1UzaeU4Iqqbb">MCEA-3G（标准滑台，30/50mm）</li>
+      <li data-page-node-id="7Ixg64J1EJuF6xvCJvNsi5">MCEA-3WG（宽幅，抗偏载）</li>
+      <li data-page-node-id="MLE9bAYisxJBQPuTMFAW0h">MCEA-4G（大行程 75/150mm）</li>
+      <li data-page-node-id="CE6GoCP46i17aT8FK1CYoI">RCEA-3M（出杆型）</li>
+    </ul>
+    <p class="spec" data-page-node-id="OClZzMJCcZKu7EiiQiQqHF">重复定位 ±0.02mm（部分 ±0.01mm）；最大推力 200N<span class="src kb" data-page-node-id="r0L2Qh0wjnClcqVi28QvhD">KB·entity-电缸</span></p>
+  </div>
+  <div class="card" style="margin:0" data-page-node-id="nI0Y1VPBegT8MZJqOJonx5">
+    <h4 style="margin-top:0" data-page-node-id="FkBfhOsHWE5nzU3zu8U6oj">音圈 / 直驱执行器</h4>
+    <p class="spec" data-page-node-id="vmA87GduQSnHCQl3y3owJm">高响应力控，手机精密装配与测试的核心。</p>
+    <ul style="font-size:13.5px" data-page-node-id="WsoywbB9D49CcaG8H97G2G">
+      <li data-page-node-id="gy01pzYHaOpOloAFKFgdXe">VLA（Z 轴音圈）</li>
+      <li data-page-node-id="4VVPQhI2EW188pKOOh8hWa">DLARA（ZR 一体，滑环 360°，主力）</li>
+      <li data-page-node-id="ItwiODAg9AR8WFcVvnc5oa">DLSRA（ZR 经济型）</li>
+      <li data-page-node-id="xSOvmvaeU7RmeldTctzu4l">DLE（直驱线性模块，79 厚度 48V）</li>
+      <li data-page-node-id="OrXg4GIavWj6bIZCv0CdGc">VLM / VLMF（圆形闭环力控，带力传感器）</li>
+    </ul>
+    <p class="spec" data-page-node-id="5kmRgrX5IGhTY5CusysLrD">开环力控 ±10g / ±5g；闭环 ±2g；VLMF ±1g~±0.3g<span class="src kb" data-page-node-id="LPoNa4qACSoPnZgvqhbcGH">KB·entity-音圈电机</span></p>
+  </div>
+</div>
+
+<div class="note" data-page-node-id="jSF8yesiUs3oXqGFplt5rh">
+  <b data-page-node-id="AXNYGJRMtqJyxRBlsTJzGQ">驱动器配套（报价时必带，别漏）：</b>ZR 一体机（DLARA/DLSRA）默认配 <b data-page-node-id="OaHBDsPdFkmHOHVHhVQQNv">SAC-NP2</b> 双轴；单 Z 机（VLA/DLE/VLM）默认配 <b data-page-node-id="7YvLnNGMeZT2gT95fIqG9I">SAC2-NP1</b> 单轴；四轴需求用 <b data-page-node-id="grPinLH9gqi0ikE8Dxg6yS">SAC-NP4</b>；DLSRA 经济方案可选研控第三方（SSD2205PE-B1 / MS-MINI3E-2D）<span class="src kb" data-page-node-id="JSwOxrbLzBei0r7fmx29MB">KB·entity-音圈电机</span>。<br data-page-node-id="2UGgbRIrmfIp7objTbClE2">
+  ⚠️ 大寰 SAC-N2 双轴驱动器<b data-page-node-id="DnbAKnAUokil9Gf99U7pUw">处于退市中</b>，新项目报价优先用 NP2 / NP1 体系<span class="src kb" data-page-node-id="4BsGAyTD8cWAm6AicDOWbV">KB·entity-驱动器</span>。
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4" data-page-node-id="7UAEBsVAsyWCmpzLI1BF1R">4. 手机工艺地图与大寰切入点</h2>
+<p data-page-node-id="EKvrppi5LFdSUWwu14UurG">PPT 第 24–26 页以图谱形式给出了 ME / AE / TE 三段的全工序覆盖（原图为图片，以下为可从图中识别的工序要点整理）。</p>
+
+<h3 data-page-node-id="ZU7KGBeK4G9eevsYzZ5W0E"><span class="tag me" data-page-node-id="LsR8ZYd6yunmM62ebS9AUi">ME</span> 制造工程</h3>
+<p data-page-node-id="lYPAVwoeRFovzWH6GVhHrV"><b data-page-node-id="TNyWokMrW30yaihkyYpL4v">前处理工序 &amp; 结构组件预装。</b>已落地案例：中框焊接铁片掰料（案例三，RGI-100-14）。<span class="src" data-page-node-id="0L0BoMoUhyTpAAO2pxmLIj">P24</span><span class="src" data-page-node-id="VF08yoGfVAay1m1zldTbp5">P25</span></p>
+
+<h3 data-page-node-id="NgA7k1SL4AqZg66SdzXFMS"><span class="tag ae" data-page-node-id="gKAWVIZAlXKiiLaR1PBXYz">AE</span> 装配工程</h3>
+<p data-page-node-id="IXw47bytIKdYzOzP2MQOpA"><b data-page-node-id="YLw4TqjqFKi2XA86Sy0CJu">结构组件预装 → 精密装配。</b>已落地案例：BTB 自动扣合（案例一）、充电口组装（案例四）。<span class="src" data-page-node-id="b7x0J8dbKfm10gNpOryfNL">P25</span></p>
+
+<h3 data-page-node-id="y3Je5gNU9KJLhmL1E5ETt8"><span class="tag te" data-page-node-id="Uxp6XTbQi56sZKNFCH134Q">TE</span> 测试工程</h3>
+<p data-page-node-id="Xk3Zk5SSM2KiPvouMHvEe8"><b data-page-node-id="hoKOcGNF1n62OvziuyPfCj">快速测试（QT）。</b>已落地案例：充电 C 口插拔老化测试（案例二）。<span class="src" data-page-node-id="VRRFIP9lsOZfK3DsaLHaIH">P26</span></p>
+
+<div class="warn" data-page-node-id="uBdwVCma3wr1ZYXVpmFs5Q">
+  <b data-page-node-id="AVRFbZ7HAZuGfnky0Ar6mf">⚠️ 图谱页（P24–P26）内容为 PPT 内嵌图片，本手册未能提取图中文字。</b>
+  上表仅覆盖「能从图片标题与已展开案例反推」的部分，<b data-page-node-id="7p2sFSQ1aQe5wKceWXim3D">不等于完整工序清单</b>。
+  若需要完整工艺图谱用于客户方案宣讲，请找市场部要原图或图中文字版。
+</div>
+
+<div class="note" data-page-node-id="R9b5fnFRnrNXxsh3lbfWrd">
+  <b data-page-node-id="UO6uLXzCEpvbCrmMHw91R3">横向可复制的场景（PPT 已展示但本手册未展开，可作二次开发线索）：</b>芯片贴压、耳机按键寿命测试<span class="src" data-page-node-id="pJsi8GzA5iCa96JnyYlgXs">P21</span>；
+  具身智能场景（资料来源标注为节卡机器人、穹彻智能、新松机器人）<span class="src" data-page-node-id="B9JGU2D42uwcwwpqlXQf4x">P22</span>。
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5" data-page-node-id="G5B1kB7ouuBIHf9C8DXCob">5. 四大案例详解（主战场）</h2>
+
+<table data-page-node-id="jONikCsus7jMwNeGAxsXsS">
+  <thead data-page-node-id="RgIBPTd75znNnCFbxy9dGC"><tr data-page-node-id="KmoHGBiEHrbsx64LPt236Z"><th data-page-node-id="T3DoGT1rc2muAQUcsmbk66">案例</th><th data-page-node-id="EE3T34H3ZQcoMMdvNzQj2F">工程段</th><th data-page-node-id="N1fwbBNZCOQNdPoP4gPiq2">终端</th><th data-page-node-id="Kss4aHT4BL0RlGl8PiRKxX">核心产品</th><th data-page-node-id="jXwlLNybwGkn51773r0RjH">一句话卖点</th></tr></thead>
+  <tbody data-page-node-id="tRDyFTuabjpEGjndRRCWtQ">
+    <tr data-page-node-id="GMu7xMyH9LhVhha0oOjXFx"><td data-page-node-id="Bgx3MJimZNUrrKbqBm5G5k"><a href="#s5-1" data-page-node-id="WAC50Pa80K3fPd6fj5hd5s">① BTB 自动扣合</a></td><td data-page-node-id="2uga4ByjLCm8Ed8fWcAnQT"><span class="tag ae" data-page-node-id="OvhtscAtBwOvgok5mIKkOK">AE</span></td><td data-page-node-id="zBfJaa3B41LpsWxnJTneuY">手机（客户：先导、富士康、立讯等<span class="src" data-page-node-id="l9hVtjFyRJo3RmaCTrgD9i">P31</span>）</td><td data-page-node-id="SDnwfTd9wawM0GujsISohG">DLARA / DLE / LCE / MCE</td><td data-page-node-id="HEfrkX1l8dqV72AYY0lkSH">无外置力传感器也能判虚扣</td></tr>
+    <tr data-page-node-id="sYETulo6GXnFtOtBUdcBWf"><td data-page-node-id="6BinlgdeZAVeSRdsmEf5B2"><a href="#s5-2" data-page-node-id="6D1B4cjefOVJj1wMm8CE45">② C 口插拔老化测试</a></td><td data-page-node-id="dTMYjJfz776RHeSNFc63rK"><span class="tag te" data-page-node-id="o2PlhIWdpTcxD5awLSxr2X">TE</span></td><td data-page-node-id="MOT2TX0mie2qCiOhUq3IxB">iPhone</td><td data-page-node-id="LVGElJQ5SukOl3tezeYLWf">DLE 直驱线性模块 + SAC-N2</td><td data-page-node-id="eAw4wUnEqFR9L5ukFmrQRt">±0.5N 力控 + ±2μm 重复定位，>1 万次</td></tr>
+    <tr data-page-node-id="x9ugxFkjhzUZpgoRVjfPQo"><td data-page-node-id="HT7mgmIvVG0UHJFadtu5De"><a href="#s5-3" data-page-node-id="WHk6G8fTiFBTHYiEq2Olq8">③ 中框铁片掰料</a></td><td data-page-node-id="GCdG73k0aCxGkHjtaDGT7F"><span class="tag me" data-page-node-id="CxD0wXKchDCMnYxHZF08EU">ME</span></td><td data-page-node-id="ZT1oA5vmJeVOWQ4KVFBPXd">iPhone</td><td data-page-node-id="0exlTAnOcW9AMdMYuViAih">RGI-100-14 旋转电爪</td><td data-page-node-id="IF6J2ZaULaqEgYPoGqD4Ti">一个本体替代「气动夹爪+伺服转台」</td></tr>
+    <tr data-page-node-id="25D9UxygxTQ5X02o2IB0Bw"><td data-page-node-id="R5ZjzqDRfyTHBtrz8l56Cn"><a href="#s5-4" data-page-node-id="BEtaORmaQpagw0VJSqTo7C">④ 充电口组装</a></td><td data-page-node-id="r5XvjgAHIuub5En3aN7NdO"><span class="tag me" data-page-node-id="FStfYKaGzWgLdcIP7K8tJt">ME</span></td><td data-page-node-id="0rfYkMTQTzY6xLAO8iu2iu">iPhone</td><td data-page-node-id="XoJ2i8SH9yGA8FX98d9qlC">DLAR-35-50 + PGE-50-26 + MCE 系列</td><td data-page-node-id="QTfr3feYc8rdQvl4nEbp1Z">三产品线组合拳，排线纠偏+保压</td></tr>
+  </tbody>
+</table>
+
+<!-- 案例一 -->
+<div class="case" id="s5-1" data-page-node-id="2E39mwVUNCRbB2wCAKhWiL">
+  <div class="case-hd" data-page-node-id="VZk9NaFyhPSrCAmbkretdx">案例一：BTB 自动扣合 <span class="tag ae" style="background:rgba(255,255,255,.22);color:#fff" data-page-node-id="XBI2PsT5fJOb08rNmkGUHB">AE</span><small data-page-node-id="1nstkQxHZoXfr7gOmUuMOv">P27–P38</small></div>
+  <div class="case-bd" data-page-node-id="AbLIDSVbZW6QMiKcciZexc">
+
+    <h4 data-page-node-id="Nk0lLnLxYpWFp2WYOnLBCX">1. 为什么现在是机会</h4>
+    <p data-page-node-id="vbIJaA9d3zlJe4XXqnAYHM"><b data-page-node-id="PVLzLj1tBoVETWjZbyAUZP">2024 年被行业称为「BTB 自动扣合元年」</b>——工艺从「人工为主」迈向「自动化批量导入」，终端厂商加快布局，把 BTB 扣合批量引入自动线<span class="src" data-page-node-id="NpgSUGIMLCP1e8IJOPZI6n">P28</span>。这是典型的<b data-page-node-id="NZBXZQosc6NwjDCxOqYIXs">窗口期场景</b>：标准尚未固化，谁先跑通谁占位。</p>
+
+    <h4 data-page-node-id="ymYD8j7H5bloSIavhK6vDa">2. 客户的两大难点（谈单时的共鸣点）</h4>
+    <div class="grid2" data-page-node-id="QuducHbYtUnfcWX09BvdSz">
+      <div class="card" style="margin:0" data-page-node-id="dfq6fdi3JJ38JTfMTxHpwt">
+        <h4 style="margin-top:0" data-page-node-id="KTYHkDBFckf9ZNfm4T0izn">难点① 组装难<span class="src" data-page-node-id="sU5uBCI4h2KDfTBikT352u">P29</span></h4>
+        <ul style="font-size:13.5px" data-page-node-id="czemIQVIZv94yct6sTxtO2">
+          <li data-page-node-id="Cq2ys74Cge6ESNEWhsBQtH"><b data-page-node-id="BION4tHgbmEubGJQddX7Dj">软连接导致位置误差累积</b>：BTB 排线为软性结构，主连接件与接口间无结构固定，来料偏差大；线越长变形不确定性越大，整形后取出仍会回弹与漂移。</li>
+          <li data-page-node-id="HTGyGKE6fYvi7kzwgXnxWI"><b data-page-node-id="pKt6V4KjQeM7q4W8IGh7Ib">尺寸小、容差极低</b>：本项目 P1/P2 阶段大量测试验证的容限为
+            <br data-page-node-id="Gph0hSWHYyHrVKcQegLEN1">— XY 位置偏差 <b data-page-node-id="HmzXdZvfKnElJO0WGPJBqQ">&lt; ±0.2 mm</b>
+            <br data-page-node-id="Fhih5eRJrP5htSBDMiE514">— 旋转偏差 R 轴 <b data-page-node-id="ljX03TS3uoVofQXK1Xy3tj">&lt; ±1°</b>
+            <br data-page-node-id="vYLQnDXnHNOOzNm1xONRLP">超出即扣合失败或接口受损。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0" data-page-node-id="WdcjIIbwg5yfRMMiLE64wo">
+        <h4 style="margin-top:0" data-page-node-id="CNVImN2DABulKZl3ScBQKS">难点② 检测难<span class="src" data-page-node-id="lKCqNWleeDPyz5fCIYmzqG">P30</span></h4>
+        <ul style="font-size:13.5px" data-page-node-id="CLm18vUwU9HY4vcGgcqVGN">
+          <li data-page-node-id="KEpjUG3aG0TR6GUlAanQJz"><b data-page-node-id="Yye8Haix74EWjGTWioi6qk">传统视觉检测覆盖不到</b>：扣合后连接界面隐藏在结构内部，工业相机 / 线扫高度仪无法有效检测；不像螺钉装配有外部可视特征，无法实时复检。</li>
+          <li data-page-node-id="OkUvoknYcqOJ5yOVbaTteJ"><b data-page-node-id="GR3hd4vhnSDVUQMDUoVTee">电性通过 ≠ 连接无损</b>：部分扣合通电检测无异常，但可能存在偏移、倾斜、扭曲扣合，长期运行对接口造成不可逆损伤——通电和功能检测都暴露不了。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" data-page-node-id="8Pa7Xcmi1U8B6rKHdkwt8B"><b data-page-node-id="6otWQbGUwKHCWjI2XYDVI6">销售要点：</b>难点②是真正的杀手锏。客户自己知道「装不上」，但不一定意识到「装上了但装歪了」才是长期良率杀手。把话题从「能不能扣上」拉到「怎么证明没扣歪」，就进入了大寰的差异化区（力-位曲线判定）。</div>
+
+    <h4 data-page-node-id="czWkEmsHEIr2a4IBhCAtOT">3. 两套方案（按客户阶段给，不要一上来就报一套）</h4>
+    <table data-page-node-id="uBxtXnQKtJDWTWpgt8C3Sz">
+      <thead data-page-node-id="Br6XpnmjotsDOM8J8Gz1vr"><tr data-page-node-id="Frnb6JHc9iA8fYoxfEVsPC"><th data-page-node-id="3pKRJxfpykp7xCSNCfWflY">方案</th><th data-page-node-id="hzwtRDM0kwQ6H8OE7u5rHH">配置</th><th data-page-node-id="9H1R8FeW10DNRGB5EHZDqa">适用</th></tr></thead>
+      <tbody data-page-node-id="xLPuBF7GdVkSL5ubONAH4e">
+        <tr data-page-node-id="PJf7IEQr1K6GusZpi8ZTxc">
+          <td data-page-node-id="puROwtLuHECIlZtyCDmtwk"><b data-page-node-id="HzjDXJlznRWFFjBpBUf3lj">方案一：直驱 ZR 轴方案</b><span class="src" data-page-node-id="KlCxCYcx0T58TUGKuUDPdW">P31-32</span></td>
+          <td data-page-node-id="HMW80nJprhDQUzENGTg1s0">卡扣式执行器 <b data-page-node-id="tHYC04wLDIbQfUrqgHzE5J">DLAR-35-50</b>；X 轴位移直线电机 <b data-page-node-id="EcDIaFbv8SD68m82itJ9nb">LCE</b>；DUT 位置调整 XY 平台；真空喷嘴 + DUT 载体；CCD + 镜头；直线电机安装板；另见 <b data-page-node-id="LSi0SP8QKnY4jAl4y5fou6">DLE-79</b><span class="src" data-page-node-id="aj9u0h9mBknAKCHUM36IVg">P33</span><br data-page-node-id="GJ9rr9kEWmpGq6RYkmcCIT"><span class="spec" data-page-node-id="g78pzE4GetxNTy72aWDwDW">原理：直线电机 XY 置于下方做本体偏移，ZR 电机吸附 BTB 接头做调整扣合</span></td>
+          <td data-page-node-id="kAm1RDdA8UTHq5aWeISV8c">研发 / 打样阶段，追求最高动态响应</td>
+        </tr>
+        <tr data-page-node-id="IhkBMsftL1gDv8vdjszZus">
+          <td data-page-node-id="RK6gIDf7nINn9od8Tugok6"><b data-page-node-id="l5ApGFgxJE6kNLLrVHCDep">方案二：EVT、MP 方案</b><span class="src" data-page-node-id="Ia4XKGnhgSu1eTrrQ2HhEt">P31</span><span class="src" data-page-node-id="msPKh8ALn4snVMHz3fkKD6">P37</span></td>
+          <td data-page-node-id="iAoscvPdLPUdKMcK0Jnnuq">旋转电机 <b data-page-node-id="gZQHs0fPOArSrJ2UlZ8Azc">LARM</b> + 单方向位移平台 <b data-page-node-id="tBwKw48TBbOGOE1mKAOGKd">MEP</b> + <b data-page-node-id="DlBKttJFQgXyw6kjiyHHqG">MCE</b> 组成 Z 轴，具备 XYR（单轴平移+旋转+Z 向）微调能力；CCD 视觉引导对位后力控扣合</td>
+          <td data-page-node-id="gQjpJiqeSHpp8EV1ulM5mZ">量产爬坡阶段，结构紧凑、尺寸重量受限的产线</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="spec" data-page-node-id="2oAPUx9mucC6iBAjIClDRt">PPT 原文：「因应用场景不同，大寰制作了两款方案供客户选择」<span class="src" data-page-node-id="XGEnXkCJJtgQelEarivoBV">P31</span>。</p>
+
+    <h4 data-page-node-id="P4oLENSZCCYwGKkjOkyqGX">4. 实测数据（对客户举证用）</h4>
+    <table data-page-node-id="HAXZYbUzuu0ibGdFoHqGnB">
+      <thead data-page-node-id="DpFkmIGkDlTDjBXKGybAbf"><tr data-page-node-id="FfblhMciOnNcYJgjZeocZp"><th data-page-node-id="jgoxgR0baAdIJaUEpG83aX">项目</th><th data-page-node-id="UWLTB7ExEx80cVCjeAY3WB">指标</th></tr></thead>
+      <tbody data-page-node-id="YG2uzYlXsACXgNICZaQeYE">
+        <tr data-page-node-id="7wFU6uqIRkdazKq2CjK5ZK"><td data-page-node-id="8ldyd2RsxUF78mUYSZSfVY">方案项目</td><td data-page-node-id="ZLGEuzTO3py7dwQ4nq8ur0">力控 FPC 卡扣连接</td></tr>
+        <tr data-page-node-id="UErWHNYPeGxAERvsnfokU4"><td data-page-node-id="SxbnzLAirIpjhWX9AOWFZW">力控精度</td><td data-page-node-id="rP25A2r3P0kPtgd2ApPRxS"><b data-page-node-id="ruVqGthsr4GlM8HNiMvuP0">±10 g</b></td></tr>
+        <tr data-page-node-id="6dBlGAe6OP1LPdCZmRcDDl"><td data-page-node-id="CrEOgbFJGHGqbHxdPWRzGk">速度</td><td data-page-node-id="O6vdhant3FGhm786m3UNwn"><b data-page-node-id="FH6qdG6LxgydiSe2EBshRZ">2 s 以内</b></td></tr>
+        <tr data-page-node-id="mrhOnFKBTCBrvama6ercJN"><td data-page-node-id="NFbNhKBwFGllbHJFHvRuih">卡扣贴合度</td><td data-page-node-id="pBM2PYWBndqXPXdSQ2Buwq"><b data-page-node-id="cR0yaC6mcXTmos7acXQkha">测试中超过 98%</b></td></tr>
+        <tr data-page-node-id="givxKdFwjzepq9GE0rnq7S"><td data-page-node-id="OwT0kLop4GdvXIMqvlk3sB">位置精度</td><td data-page-node-id="l51SQAscPeEDUGzt86yLGx"><b data-page-node-id="1Orl0WxBN75UgnGZcOf04K">±5 μm</b></td></tr>
+        <tr data-page-node-id="llvBUu2eBjHYFR0DJ4vNDB"><td data-page-node-id="NlkEFtGY8vsmiMR7RUjtzY">结构形式 / 维护保养</td><td data-page-node-id="oLXrp0mtjcD3bgmvSOfdLl">模块化 / 模块化更换</td></tr>
+      </tbody>
+    </table>
+    <p class="spec" data-page-node-id="1awnwXY7sGJdjebNZDdfss">来源：<span class="src" data-page-node-id="eltFqWepa6hGdbwgDeXFh4">P33</span>（原表标题为方案一直驱 ZR 轴方案）。方案二另标注「整个流程控制在 10 秒内完成，已在 <b data-page-node-id="4Uzh6sz8Np0OMXmt1jCNJJ">30 余条产线</b>应用，替代原有人工扣合」<span class="src" data-page-node-id="AXhc14CXjSYbfhosdpXWFD">P38</span>。</p>
+    <div class="warn" data-page-node-id="oKoqSg7NguB6ASa92zeC2r">
+      <b data-page-node-id="OzUIuqh6uQ8Heermmw07Y7">⚠️ 「卡扣贴合度测试中超过 98%」的测试条件、样本量与判定标准 PPT 未给出</b>，属实验室测试值。
+      对客户引用时请表述为「测试状态下超过 98%」，并同步说明需按客户实际线体复测。
+    </div>
+
+    <h4 data-page-node-id="H3jW1twqSkHdsYxx1jqnjX">5. 关键技术点（讲技术时背这三条）</h4>
+    <ul data-page-node-id="fmQttDxQo1m6r94za4SP5C">
+      <li data-page-node-id="XRzW37rKU3JzCzIrb94Jcs"><b data-page-node-id="B3vNqxFwUKSz6RLgEcwhjc">软着陆：恒速下压力、零过冲</b>，支持 1 mm/s、0.1 mm/s 等速度场景；在高速高频下以极小的力接触工件表面，避免力或位置过冲损坏工件<span class="src" data-page-node-id="GccYs7iSkMFqYkfd8zU601">P34</span>。</li>
+      <li data-page-node-id="AigMXeXuZoqoWlwGjTWNTH"><b data-page-node-id="Ct0rtSwO57d5ownCnHPEFe">无外置力传感器实现力控</b>：依托音圈电机对力和位置的高灵敏响应，系统实时生成稳定压力曲线，省掉力传感器成本，同时提升扣合灵敏度与节拍<span class="src" data-page-node-id="LuPs5POMFO4Yu4pj5iKr7a">P36</span>；方案二则通过内部驱动与位移反馈数据监测力/位置/速度<span class="src" data-page-node-id="6Ds3IAG7K0ylxUBzGBVTSe">P38</span>。</li>
+      <li data-page-node-id="R3Xx6sDMykALH61Zqqvv6o"><b data-page-node-id="Abvmpq2P3tpOtGzqQHucXb">压力-位置曲线六阶段判定</b>：高速接近插座 → 切换慢速软着陆 → 触摸插座 → 卡扣力逐渐增大 → 卡扣安装点 → 保持压力<span class="src" data-page-node-id="piV88zgYOmXtbhXBtElVU8">P35</span>。据此可识别<b data-page-node-id="WCSGIKTBDyQdSgBHtc1PRE">偏移、倾斜、扭曲</b>等异常扣合行为<span class="src" data-page-node-id="BNbeMffYbqGulQcOKKs7sQ">P32</span>。</li>
+    </ul>
+
+    <h4 data-page-node-id="gjDOQdwoNFa3WMNGEZz889">6. 复制条件清单（去新客户那能不能讲，先看这几条）</h4>
+    <ul data-page-node-id="8sNIqVLoSohzwZWbIkek75">
+      <li data-page-node-id="SYM4W9I4lX3UI5W4aFWdyp">工位特征：软排线 / 软连接、扣合后不可目视、容差在 ±0.2mm 与 ±1° 量级。</li>
+      <li data-page-node-id="nJ8d6mnJyyx03a5L44vGU0">客户阶段：NPI / EVT 阶段推方案一（打样验证），MP 阶段推方案二（已 30+ 线验证）。</li>
+      <li data-page-node-id="EcuQ32NKESDemv6qKSHBHs">决策人：AE 工艺工程师 + 设备自动化负责人；检测难是打动 QA / 良率负责人的钥匙。</li>
+      <li data-page-node-id="PXSbs46eSMDPopiBFmh6il">可连带：视觉模块（CCD 对位）、真空吸附（BV 气路接口型号）。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 案例二 -->
+<div class="case" id="s5-2" data-page-node-id="RuWNejX4L5EKUCWoWvMmTD">
+  <div class="case-hd" data-page-node-id="X3JiucuRZsGxEheOXI1FdR">案例二：iPhone 充电 C 口插拔老化测试 <span class="tag te" style="background:rgba(255,255,255,.22);color:#fff" data-page-node-id="h3qBSnwDtqB5eLB5G9e2pH">TE</span><small data-page-node-id="Pp6iqDYYvdPryYCfb18nND">P39–P44</small></div>
+  <div class="case-bd" data-page-node-id="bWoifXRkjnQERKfoOIVXwU">
+    <h4 data-page-node-id="JpSrK060NZ6ZG0Dq8T6SGs">1. 场景与原方案痛点</h4>
+    <p data-page-node-id="DGBBZHuOG32jR9d5IETmVc">接口类元器件（USB-C、Lightning 等）的插拔寿命是整机出厂检测的重要环节<span class="src" data-page-node-id="ZF32QZ89NyXOaXq6kFQMAN">P40</span>。传统方案依赖人工或「气缸 / 步进电机驱动」的低精度机构，三个硬伤<span class="src" data-page-node-id="35vjOLprugPQ2UIROzSDQr">P40</span>：</p>
+    <ul data-page-node-id="6YpfY2wqeRcRFJ7Fyk2dBt">
+      <li data-page-node-id="RC4DK0ouN6JISBcNDZMGZE"><b data-page-node-id="9e0o7xtMEWjKPczdrTvFzg">控制精度有限</b>：气缸的速度与位置控制精度低，满足不了高精度测试。</li>
+      <li data-page-node-id="BhZKM5rFLS2cQq9iy3gALB"><b data-page-node-id="xTHdzVVxpYRCVg5r5xoC3j">缺乏实时数据反馈</b>：采不到插拔过程的力变化数据，无法精细化分析。</li>
+      <li data-page-node-id="QFgGHeWimG6dvnrgMHOJWT"><b data-page-node-id="CrCjfoTRnTxjuakTADKILI">维护成本高</b>：机械结构复杂、易磨损。</li>
+    </ul>
+
+    <h4 data-page-node-id="DkGbi8cHcFp3RFhACoP75N">2. 大寰方案</h4>
+    <p data-page-node-id="68vxQjwyABgKjXqg16h15J"><b data-page-node-id="hkp6gHzRfdF4SDMsvZDPFT">DLE 直驱线性模块</b>驱动检测线，对充电 C 口执行<b data-page-node-id="AyZlaYKEamT7GsM749NqaY">超过 1 万次</b>反复插拔，全过程高频、稳定、高一致性<span class="src" data-page-node-id="xF9UfbelUEnXqw2N3hnPl7">P41</span>。配套大寰自研 <b data-page-node-id="492yDJ5r9VsI92EutauC1u">SAC-N2 双轴驱动器</b>实现软着陆保护<span class="src" data-page-node-id="Z7qlFmXCjWIETEZtwStrG7">P44</span>。</p>
+
+    <div class="grid2" data-page-node-id="dBWN1BNQYEeFp96AHBvjzj">
+      <div class="card" style="margin:0" data-page-node-id="c6dieQ1IbNovM7NCIJeKBV">
+        <h4 style="margin-top:0" data-page-node-id="Pff9uWUV5O8Q1HZCEBE0Ug">力控能力</h4>
+        <p data-page-node-id="uBm4RwtZJDgxnwK2r1jGfj">在 <b data-page-node-id="pttderI202drXZ0SjXLvgN">2~20 N</b> 范围内，力控精度可达 <b data-page-node-id="RVvn0h03sSRIOBrDIcIj6n">±0.5 N</b>，保压稳定、偏差小，能精确还原实际插拔状态<span class="src" data-page-node-id="nEI1q4yccMjUFyXeYGwuO8">P43</span>。</p>
+      </div>
+      <div class="card" style="margin:0" data-page-node-id="UEho211CyKEzhuYOtqWIFJ">
+        <h4 style="margin-top:0" data-page-node-id="PjdMXVwnVGlSimFw5AP1OU">定位能力</h4>
+        <p data-page-node-id="31BVGNwageDSdaw0DmW35r">直线重复定位精度达 <b data-page-node-id="Z1v8wM1lj2OuG9omp8NlCP">±2 μm</b>，避免位置偏移导致接触不良或机械损坏，降低废品率<span class="src" data-page-node-id="vwMc9Dyr7M8JCY1QWtmRRp">P43</span>。</p>
+      </div>
+    </div>
+
+    <h4 data-page-node-id="33cyoJ2AEcQZQVVGWtW80C">3. 为什么客户会买单（三个转化话术）</h4>
+    <ul data-page-node-id="1ow4YrRzgwss1ZHRNzaU5R">
+      <li data-page-node-id="AWzi14vjDvl4Rdt0mdhceY"><b data-page-node-id="8wlhHEr5MXxrVMl6sBExXM">从「测了」到「测准且可追溯」</b>：每次插拔的力-位移曲线实时反馈，测试数据可存本地工控机或上传云端，做集中管理与统计分析<span class="src" data-page-node-id="45k7xG6M0wm0qH7Kt32hJl">P42</span>。</li>
+      <li data-page-node-id="boVSmateInMGElPYaN7wj1"><b data-page-node-id="r5yXF7HlUAiPd807DAxISv">异常自动报警</b>：检测到异常插拔力或位移偏差立即报警，便于问题追踪与分析<span class="src" data-page-node-id="SllwN0NyNedQYd9rb6DxBU">P42</span>。</li>
+      <li data-page-node-id="u2d7dtmJwSLbmfDaphJYPs"><b data-page-node-id="Syb5joyLLzw5sKkCx0zmES">软着陆保护</b>：避免「力度过大破坏部件 / 力度过小组装不牢、数据不准」两种失效，插拔过程有效降低冲击力，防止损伤 C 口结构<span class="src" data-page-node-id="uOmM0LWvl6ap5ZBm6w7COi">P44</span>。</li>
+    </ul>
+
+    <h4 data-page-node-id="qotXEUfdcBEqMF7XNL8yjb">4. 复制条件清单</h4>
+    <ul data-page-node-id="YUbDOKGh5iB3ThxZHDZzuX">
+      <li data-page-node-id="z3kcTOSbbGT9Y9cnpClq6y">适用工位：所有<b data-page-node-id="2c5fKWCaEe7G707ypUfA0V">插拔 / 按压 / 按键寿命</b>类测试工位，不限于 C 口（PPT 另有耳机按键寿命测试场景<span class="src" data-page-node-id="vPbs3G3OxPauSGZAqah0uN">P21</span>）。</li>
+      <li data-page-node-id="BGQCoM0aA1f1WHY18c8FkA">关键参数问客户三件事：插拔力范围（是否在 2~20N）、重复定位要求（是否到 μm 级）、寿命次数（万次级）。</li>
+      <li data-page-node-id="837TOEHArw4sirxaQhOJRB">⚠️ 报价提醒：本案例用的是 <b data-page-node-id="vlL8hsc54A8FB6pCXXSOqW">SAC-N2</b>，而 SAC-N2 在知识库口径中<b data-page-node-id="PMuIdEIzNxfxqpcxcXwx08">处于退市中</b><span class="src kb" data-page-node-id="gUheP0hihWlT8MwXjb3gef">KB·entity-驱动器</span>。<b data-page-node-id="uZszpNdgXJgLrvz2i0f2K4">新项目请以 SAC2-NP1（单 Z）或 SAC-NP2（双轴）报价</b>，并确认软着陆功能在新驱动器上的实现方式与参数。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 案例三 -->
+<div class="case" id="s5-3" data-page-node-id="Q5dTDsZ4wzHLtDCj75l6OC">
+  <div class="case-hd" data-page-node-id="diaedEAx2zhRd4hafNCsi7">案例三：iPhone 中框焊接铁片掰料 <span class="tag me" style="background:rgba(255,255,255,.22);color:#fff" data-page-node-id="CH7IYkZapgJ2DCjooTZ8et">ME</span><small data-page-node-id="4oGQxdETMaCXiEqZRsOCkd">P45–P48</small></div>
+  <div class="case-bd" data-page-node-id="EK4QlIaK6Kus7rD306GCch">
+    <h4 data-page-node-id="Idje9BhNH49P1dHuhQrfbm">1. 工艺与痛点</h4>
+    <p data-page-node-id="c19qgtWybcLBvRPKr61f1E">手机中框需预装大量功能性铁片（EMI 屏蔽、接地、结构支撑）。铁片来料带<b data-page-node-id="X4tEhq1J6yaoFWBfx9mWgo">预断口</b>，焊接前必须把废料掰断，只留可焊区域——工艺上要<b data-page-node-id="G49hFeqHRtwc4gKc7AwwqQ">多次 90° 反复弯折</b>实现稳定断裂，再用气孔吹走废料<span class="src" data-page-node-id="ZHEOw5rtpDm3RrvAnQef12">P46</span>。</p>
+    <p data-page-node-id="PbS6mvkscPu4wNLDk0RrOZ"><b data-page-node-id="bvCe7IPV7aGAp13QrTmlvR">原方案：气动夹爪 + 伺服旋转台</b> → 结构复杂、节拍慢、控制协调难<span class="src" data-page-node-id="hsHPhUq0PKUTmNtMwyH4ww">P46</span>。</p>
+
+    <h4 data-page-node-id="H50aBQX5XwPwugq8vjWAm8">2. 大寰方案：RGI-100-14 工业旋转电爪</h4>
+    <div class="flow" data-page-node-id="DNlWgMEjQx22kFgjoC6IW8">
+      <div data-page-node-id="CJKH8HOONTEHyT9N0hHDFu"><b data-page-node-id="PbC9bb3Zmbf4E6SniMDB4n">① 夹紧</b><span data-page-node-id="qUHsZOAD2km1cKt84En7s5">稳定夹紧铁片小料，防止滑移位移</span></div>
+      <div data-page-node-id="6n8OsL18qjyYilWnrKH9zz"><b data-page-node-id="PxJujE5UUYyAJYMwh5DIer">② 旋转弯折</b><span data-page-node-id="4LevEH5WRdCbQmnwuGSnfc">内置旋转模块按预设节拍执行多个 90° 弯折</span></div>
+      <div data-page-node-id="6fS2senaDwSDbgr7vKr231"><b data-page-node-id="IlBzFRLxzfLqk0bbmjnnJO">③ 掰断</b><span data-page-node-id="HXFqFb1Efeg54lBfSciwiz">带预断口的废料彻底掰断</span></div>
+      <div data-page-node-id="G9227mElHDClBlylqZOzPf"><b data-page-node-id="idOmsqnwKwW25xF4Yr5C8Y">④ 气吹清废料</b><span data-page-node-id="nr506jALqDyNsBKoX13hDG">与气吹系统精准协同，中框只留可焊区域</span></div>
+    </div>
+    <p class="spec" data-page-node-id="aytBF9gvWU9eT0GWrEnxHB">来源：<span class="src" data-page-node-id="K16vVwBFAfCDHA6sPEGir6">P47</span>。</p>
+
+    <h4 data-page-node-id="gh2lYA5SrXjtj8p42vG5s5">3. 客户收益（四条，直接可写进方案书）</h4>
+    <table data-page-node-id="D4XYuFIlpFwUgWQAajmnBA">
+      <thead data-page-node-id="7iXdZH4giuuvrxGElJt5DO"><tr data-page-node-id="rCMTk5oaenrFI8GXzACm3u"><th data-page-node-id="hUFJ8Bj4Dyy4I3hx7bODJe">维度</th><th data-page-node-id="FUBX0mlzhjpDAlASGpIy9Y">收益</th></tr></thead>
+      <tbody data-page-node-id="sM4zprEorBhVT9pyImxAmj">
+        <tr data-page-node-id="nyyvaPjIDGaOuC4aXgdTHK"><td data-page-node-id="bYtipkH5J7w3RaFNKZiJAW">工位节拍优化</td><td data-page-node-id="6kUYHFW0E5X3XWZW3p1COc">提升效率</td></tr>
+        <tr data-page-node-id="feymXXRrUSicB3gnbli6ot"><td data-page-node-id="joV89wKPfbhhMSDw7RrgLN">工装结构简化</td><td data-page-node-id="mC0OzHQFJj19LPRcehTC3C">夹持+旋转集成于一个紧凑本体，节省空间、减少控制系统复杂度</td></tr>
+        <tr data-page-node-id="Fm3qNKyN6SgvZrZ1CiAnnE"><td data-page-node-id="nuofxM7dB3Ofjt3rBcgZJF">动作一致性提升</td><td data-page-node-id="uDrrHYFHbpcDDmSIF8ejmk">高重复定位精度与动作稳定性 → 断口整齐、质量一致，保障良率</td></tr>
+        <tr data-page-node-id="CdtCrQSlhqKG3U4GbYrHcX"><td data-page-node-id="S5OnzcRIDR3rke6VdR6kRg">调试维护便捷</td><td data-page-node-id="vLMIt1Tj51HM4GBDvVDqAY">缩短上线周期</td></tr>
+      </tbody>
+    </table>
+    <p class="spec" data-page-node-id="ECFv8HakwxDYP4b10QBKga">来源：<span class="src" data-page-node-id="czxHCARlGeLKlhsXR4z4FY">P48</span>。落地状态：已在客户手机中框铁片焊接线稳定运行，获高度认可，并计划在其他类似工位推广<span class="src" data-page-node-id="dKM04x36dgaDnWx1SE9Mo3">P48</span>。</p>
+
+    <div class="note" data-page-node-id="vfRXYBCbTMID939YB2Dugv">
+      <b data-page-node-id="gP95fSLlRjzzUwQEFEHHI2">横向复制价值最高的一类：</b>「夹持 + 旋转」耦合的工位（掰料、拧、扭、翻转、绕线）都能套。
+      销售只需问一句：<b data-page-node-id="TEAHePQLMRAhiFqlrcfpSA">「这个工位是不是夹住了还要转？」</b>——是，就上 RGI 系列。
+    </div>
+
+    <h4 data-page-node-id="FSwva5hdSEHiQEuut1ryIO">4. 选型与技术口径（知识库补充，避免踩坑）</h4>
+    <table data-page-node-id="jfpAlcFlQFHig7FVOsZgBD">
+      <thead data-page-node-id="EFMFOdEE7a99g29oX6sJId"><tr data-page-node-id="RaocAKUgQl8SYhHf3evzC4"><th data-page-node-id="OXi9Gu2kF8KdfL0gRaubyA">项</th><th data-page-node-id="yFyjtyqzIBiyd6cnZPn66n">口径</th></tr></thead>
+      <tbody data-page-node-id="NHCl4OcjjJjeNz6QFcbB34">
+        <tr data-page-node-id="T4EYzDNKJ1RxX36sGA052r"><td data-page-node-id="MZf0hPCI0sTgty1nD0iCaP">RGI vs RGIC vs RGD</td><td data-page-node-id="fYO72d4KxNokagdPXeoZWz"><b data-page-node-id="A93d3CBV0iXKH622wUeDNI">RGIC（齿轮）有 1~2° 背隙</b>——旋转重复性高、绝对性低；<b data-page-node-id="GzNsgH6gLmgyFkRo09Md6u">RGD（直驱）零背隙</b>。客户要「转多少度就准多少度」的场景别报 RGIC<span class="src kb" data-page-node-id="DgoRC8mcJ3JKHAuAz7ERhQ">KB·entity-电爪</span></td></tr>
+        <tr data-page-node-id="lvmJm2UoLPIrr90qi01pIr"><td data-page-node-id="0fIDYC1V6tb484252XG3cE">旋转力标定</td><td data-page-node-id="BIIAH31YeGIOSS0zaADhPb">RGI-100-14 六档实测：设定 0.5 / 0.7 / 0.9 / 1.1 / 1.3 / 1.5 N·m → 实测 0.492 / 0.699 / 0.901 / 1.087 / 1.291 / 1.479 N·m，<b data-page-node-id="iTVf2sCYyktbhThGYkGD4n">线性良好、偏差约 1.4%</b><span class="src kb" data-page-node-id="UpHamEcOi96KpLx7ePDx9l">KB·性能测试-电爪</span></td></tr>
+        <tr data-page-node-id="CqKq7D9E3TJs4WHJyUKvim"><td data-page-node-id="lRDU9xiiyzgzvHdO27wPZf">通讯总线</td><td data-page-node-id="smEr9xi0moc8bD5KwyCqrs">Modbus RTU(RS485) + Digital I/O 标配；<b data-page-node-id="bErUdy928mBwCOhCjCXU9F">单条 485 总线建议 ≤4 台</b>，超过需出货调整<span class="src kb" data-page-node-id="gMnW5BXUIQrZjsLODaKAAs">KB·entity-电爪</span></td></tr>
+        <tr data-page-node-id="rupXaPKKip87QOx5Ku9xEW"><td data-page-node-id="mG0vunRyse67PqNG9cGZCC">断电保持</td><td data-page-node-id="HfktdZjChl7jpyrTdZjVRm">带抱闸型号断电后夹持力降至通电时 <b data-page-node-id="FyEbqF3UxUBBVA6m7gbCSi">85%</b>，物料不掉落<span class="src kb" data-page-node-id="9tnEWkb1CwtjkxilxmbbjQ">KB·entity-电爪</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 案例四 -->
+<div class="case" id="s5-4" data-page-node-id="zilXCCsB97iptogmHioFcN">
+  <div class="case-hd" data-page-node-id="s5f61AGpsKLhkJv9oBqn9Y">案例四：iPhone 手机充电口组装 <span class="tag me" style="background:rgba(255,255,255,.22);color:#fff" data-page-node-id="NS3jSf7Ltw5LgVSffDkVe9">ME</span><small data-page-node-id="ZvT08p6G8nMsBqHdzvFAgW">P49–P53</small></div>
+  <div class="case-bd" data-page-node-id="rFQE70iWrR4yaMcVXUVjrY">
+    <h4 data-page-node-id="H3zAKgVKFs7vqbNkRoWTfA">1. 工艺难点</h4>
+    <p data-page-node-id="VMa3NMKDPH5oiYMjaEftqc">充电口组件体积小、结构精密，对<b data-page-node-id="oyQJOy2cmx2OUU5iTrZ1RW">位置精度、插装姿态一致性、排线处理</b>要求极高：排线既要精准引导定位，又要在组装后适当保压，确保连接牢靠且不损伤排线结构。且该工位通常位于产线中末端或空间有限区域，对<b data-page-node-id="aQ7exoawn9zQGPA1L3dam3">设备体积、布局灵活性、集成能力</b>挑战大<span class="src" data-page-node-id="U0sTodpMRkEtAT88hjjNLE">P50</span>。</p>
+
+    <h4 data-page-node-id="RpbDlgPFmNcwkS98mSQhXD">2. 方案：「组合拳」式配置（本案例最重要的方法论）</h4>
+    <table data-page-node-id="ZzCKo2fDvE49nB92pkKBIl">
+      <thead data-page-node-id="VyFghyrY2d1Wv70LTLfEpY"><tr data-page-node-id="M2jmIFgqG090vsTzDtqbfV"><th data-page-node-id="Jxr6g3xi9x03UToEujmhi1">环节</th><th data-page-node-id="ErHQKHeOYOpXKAmeNHAR8w">产品</th><th data-page-node-id="548zizA6N1QbijGiSdiqMg">动作</th></tr></thead>
+      <tbody data-page-node-id="nwbDq0EV4qUtp2DZ5V7Ffm">
+        <tr data-page-node-id="BytOsG7zK8DCjoEVmpFCah"><td data-page-node-id="t1Vw7QIm5PJiwbvFyDuDmO">搬运</td><td data-page-node-id="uBSVZpFmUa7rclCHWH3Xxs"><b data-page-node-id="km1sGz28iZSZ4lScRNYmlU">DLAR-35-50</b> 直驱线性旋转执行器</td><td data-page-node-id="9Gs6FQcIrpTekAjDk0rg9B">高速高精搬运，将充电口组件送至定位工站</td></tr>
+        <tr data-page-node-id="GShqi4HMuKV33GHUjGdur2"><td data-page-node-id="lUTNXZxtlXsdR2LXiw8pL2">夹取插装</td><td data-page-node-id="VwkMk3lr0loNyqaH2AXC1l"><b data-page-node-id="3Tm2aUtT51WJFP9tG3LCYQ">PGE-50-26</b> 电动夹爪</td><td data-page-node-id="TE0NYXJct5PYFzTjAinwIN">配合视觉系统精准夹取并完成插装</td></tr>
+        <tr data-page-node-id="jczwdYp35q7Mglpjkqqnzh"><td data-page-node-id="il2zVcksnJyXPvbX9lnyKV">排线纠偏 / 引导 / 保压</td><td data-page-node-id="NgERxZgLWgdz4KWLFtyLjY"><b data-page-node-id="ZGCvcSZVkKffgU5An5ZaBl">MCE 系列微型电缸</b>（MCE-3G、MCE-3WG、MCE-4G）</td><td data-page-node-id="VhT0JfHxLuYfwxnsE1bH0P">凭灵敏力控响应防止排线受损，确保姿态稳定、连接牢靠</td></tr>
+      </tbody>
+    </table>
+    <p class="spec" data-page-node-id="fHyxbm3YJgCl0vFrxrNbVN">来源：<span class="src" data-page-node-id="qnhjftE3FfBNA7WeSpjqxJ">P52</span>。价值主张：精准柔性控制 / 结构紧凑节省空间 / 数据可视化提升良率<span class="src" data-page-node-id="6h29FB9aE0qSTGCuZN6wwx">P53</span>。</p>
+
+    <div class="note" data-page-node-id="oYhMEkWoJ7PH1UnvagJWAC">
+      <b data-page-node-id="cWQgarP0zHPxao7ZiSKT3N">这是四个案例里最值得复制的谈单模式。</b>单个工位往往是「搬运 + 夹持 + 力控压合」三种动作的组合，
+      大寰三条产品线正好一一对应。<b data-page-node-id="T7cdKvQBaHHMdtCDBYVtPZ">销售动作：把客户工位拆成动作序列，再逐个配型号</b>——见第 7 章方法论。
+    </div>
+
+    <div class="warn" data-page-node-id="R8l3wt9JQ93vXtbZDyXoEm">
+      <b data-page-node-id="LcXEegN3fDEI8Ez6ICjDjG">⚠️ 型号口径核验：</b>PPT 写的是 <b data-page-node-id="qqLLG1ciDKlkS4rf9f2Fzv">MCE-3G / MCE-3WG / MCE-4G</b>，而知识库现售体系为 <b data-page-node-id="qTPaSrxnbSk3cN0BYCBH6L">MCEA-3G / MCEA-3WG / MCEA-4G</b>
+      （末位 A = 2025.06 迭代版，<b data-page-node-id="2w6sXikE0rxA15lmZ0uQPz">安装尺寸不变、可无缝切换</b>）<span class="src kb" data-page-node-id="QEGDd2J9DQulJTyMvD90VS">KB·entity-电缸</span>。
+      <b data-page-node-id="7DZUQhWBOI6WaoA1dtAD2x">新项目报价与下单统一用 MCEA 前缀</b>，避免按旧型号下单导致交期问题。
+      同理，PPT 中的 <b data-page-node-id="H5opmGY7D14UDtNNBHQkQi">DLAR-35-50</b> 自 2025.06 已更名为 <b data-page-node-id="XO0EOSJgAENjeMSaJjGN66">DLARA</b><span class="src kb" data-page-node-id="5AUFWPCHvo8yWzlCT0MAuF">KB·entity-音圈电机</span>。
+    </div>
+  </div>
+</div>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6" data-page-node-id="rDf51kHzmzY9ArYsFBF5yZ">6. 选型速查表（现场用）</h2>
+<p class="spec" data-page-node-id="8QQMwAQENsZ9UlPAsQ9rlN">数据来源：知识库选型手册编译页（电爪手册 CN-2025.08、电缸手册 CN-2025.10、音圈手册 CN-3.3-2025.10）。<b data-page-node-id="1c3BKAAZnIm9pvsTKlEeJE">表中为规格书值，非承诺值；极限工况会打折，见 6.5。</b></p>
+
+<h3 data-page-node-id="HklDPo3TpsWDLaSp9t56vV">6.1 电动夹爪</h3>
+<table data-page-node-id="n5gJcqdiIBMfFXXIrtVXb4">
+  <thead data-page-node-id="rWovyiHcLkQ0cRAiHFtOBg"><tr data-page-node-id="Eh7XWMF052fM9cWnnL8D4W"><th data-page-node-id="glO9EIUjwCkEWJUgI4EiAc">系列</th><th data-page-node-id="Yr9WKr2pne4CqsURqfZWJz">定位 / 特点</th><th data-page-node-id="xwqEwiPGuPSPYIKLOq3uzN">手机行业典型工位</th></tr></thead>
+  <tbody data-page-node-id="dRzrCL0WY2FQaYTtAkBJju">
+    <tr data-page-node-id="bRYVCxnOFbJDtjSPlFfWDL"><td data-page-node-id="OaDHmYYOe64WqBoFQFO16G"><b data-page-node-id="M65MDkljXBCEZQcOWId13B">PGE / PGEA</b></td><td data-page-node-id="EE8kSTEH9THMSz09W2voeG">工业平行主力；PGEA 为薄型迭代，基本内置驱动（驱控一体）</td><td data-page-node-id="b4c9UqSlz0E3dZwDh99DQt">精密小件夹取插装（案例四用 PGE-50-26）</td></tr>
+    <tr data-page-node-id="VvSsKSLQRDEGA2sb1zlGfJ"><td data-page-node-id="00zEzxCssK1Io1e5QJYevm"><b data-page-node-id="Q2v3w1jkHIOKsELyiZEbQF">PGIA</b></td><td data-page-node-id="98oJUt25pI4ToJUpYem1b1">长行程 80mm，IP54</td><td data-page-node-id="55deZWYqWVm72WzkpSG4qF">大行程取放</td></tr>
+    <tr data-page-node-id="NykN7Lb759IdIrhPwEXXPt"><td data-page-node-id="Wxqb727b4MhDkWd6UYFXI8"><b data-page-node-id="PnPCpQNMNB8K2MkGFbm9OG">PGC</b></td><td data-page-node-id="e4EYHWm0cPEkhJe6cqmT65">协作型，IP54~67</td><td data-page-node-id="Yeyyt3TYWNwI0Qt3pUeXS1">与协作机器人配合的上下料</td></tr>
+    <tr data-page-node-id="WRybzBjrRowM2VfHxdF3MV"><td data-page-node-id="ZYbMwrumUXBZPQm7uBHIgF"><b data-page-node-id="g6x9w5S7V5uuBRD3DFB2qk">PGSE</b></td><td data-page-node-id="GO3rVJe6eUxJN831pJb2mj">经济型</td><td data-page-node-id="WDCS0VGBYEBi5BAib0oUxR">成本敏感、精度要求不高的工位</td></tr>
+    <tr data-page-node-id="sFAp80SqvN0qMFNUnixsJX"><td data-page-node-id="ALo8VQerPKjGv4Hna4rdKT"><b data-page-node-id="TmfrhbU6csMMdQ6YVTdSCB">RGI</b></td><td data-page-node-id="O14qDm5HUxm37vCpjMyKsS">工业旋转电爪，夹持+旋转一体</td><td data-page-node-id="d9xGA5oYYDaM8nDCWFPCiD">掰料、翻转、扭转（案例三用 RGI-100-14）</td></tr>
+    <tr data-page-node-id="GhLspRGk8PZ4uG5BClvsGO"><td data-page-node-id="1ZDv8BMwZG7K9yBAuZ65TG"><b data-page-node-id="442f6jegsZozaO7IIpaBMB">RGIC</b></td><td data-page-node-id="KPGYFj6ruOO4FBJtNK7G89">齿轮传动无限旋转，<b data-page-node-id="MqYnT8ZosspxDJCfYpzmT6">有 1~2° 背隙</b></td><td data-page-node-id="WmdelP6nQ5soSjdswuMFEO">只要求重复性的旋转工位</td></tr>
+    <tr data-page-node-id="NVvXKTmXVZRE1tFB7Pm0oQ"><td data-page-node-id="tggHCI7GiuZcOFgTxMmEfm"><b data-page-node-id="LtFTD5yV5U5inPfe0L4Zon">RGD</b></td><td data-page-node-id="A51t2dOjTlNe8wst7lc0oe">直驱，<b data-page-node-id="1iBypIdZUp9VDnb6C62Frt">零背隙</b>无限旋转</td><td data-page-node-id="D0eaOm6X0fZiOOL00lmxlo">要求角度绝对准确的旋转工位</td></tr>
+    <tr data-page-node-id="MKbaRewi94FQKvy3fAR5Fp"><td data-page-node-id="A7hOfaVsAqgzdc4ue86L4a"><b data-page-node-id="e5gKt91hBIAwSEG2lsnUDF">CGE / CGI / CGC</b></td><td data-page-node-id="cwEii8hXt52PjP8yH3d6GY">三指对心</td><td data-page-node-id="ZdYMktYE9B1amg6G86gsIV">圆柱类工件（马达、镜头模组）定心抓取</td></tr>
+    <tr data-page-node-id="SkeVOGvsODzgF16jIkdN76"><td data-page-node-id="9gAHBG8w0yFr3LRUNmNMS3"><b data-page-node-id="4kmd8Bjt0GCYdYqODpdFZR">AG / DH-3 / DH-5-6</b></td><td data-page-node-id="kIN6Mx1ZKyr2EdEbIX2owu">关节型自适应 / 灵巧手</td><td data-page-node-id="h1P5sRuuRJW6AzEJ1MQk6t">非标异形件、柔性上下料</td></tr>
+  </tbody>
+</table>
+<p data-page-node-id="bAgX5UIRk4ZAGWJSKNYJyc"><b data-page-node-id="jxtiwTG0uSGcsVLT9EbPyO">关键口径：</b>力重复精度最高 0.1N；位置重复精度最高 ±0.02mm；夹持力选型公式 <code data-page-node-id="ZdC4Cqp9PofMCSyPIBGWAM">F = mg /(2×μ×a)</code>，取 a=4 时夹持力应 ≥ 工件质量的 10~20 倍；定制指尖越长掉力越多（各型号附实测衰减曲线）<span class="src kb" data-page-node-id="Na9ggNoGFG8i4mtmAzZMX6">KB·entity-电爪</span>。</p>
+
+<h3 data-page-node-id="g2sdXuZNx2VgGefuBWrNYD">6.2 伺服电缸</h3>
+<table data-page-node-id="dNADN7U9MvdfoFaJ6Z9srQ">
+  <thead data-page-node-id="sqRkQTuUj1EWWB2XjLwiUi"><tr data-page-node-id="pDoYKH5qAjSXVq1rHP61xn"><th data-page-node-id="MDZuwEt5he1wxc8nsGirfx">型号</th><th data-page-node-id="59hWyFO2VCUEFlonchsqjH">行程</th><th class="num" data-page-node-id="cUq0VHfBItycE71XqByZlP">水平/垂直负载</th><th data-page-node-id="kGoDH5fc0IZwNWVrdNRYZ5">关键参数</th><th data-page-node-id="73iM6qG82hbIYnc4booJF4">适用</th></tr></thead>
+  <tbody data-page-node-id="AZnWcvXZropFrbYQuazf4z">
+    <tr data-page-node-id="tmdjEiBDGcllgfFMgKEtTF"><td data-page-node-id="KTQnuvgoOzpegMIZMGY33O"><b data-page-node-id="rcOy5u4A1XfVC77BSuMPRf">MCEA-3G</b></td><td data-page-node-id="nSC2MEyMHrjwFC6cmlHwd5">30 / 50 mm</td><td class="num" data-page-node-id="HMPGfruWL9w0qPeFNOLWCE">8 / 2 kg</td><td data-page-node-id="Jn2pvjMauv2jcm1UYv0TL5">本体宽 35mm；导程 1/2/4/6；±0.01mm</td><td data-page-node-id="Puy91e18DchrcSFBM4wW5k">通用推压、保压（案例四）</td></tr>
+    <tr data-page-node-id="P7gMDNdncWvKlIBboC9Vf3"><td data-page-node-id="RazCv0cydPPsOjajPsXJil"><b data-page-node-id="VJnxA4rtWjQmSaQKorzmnk">MCEA-3WG</b></td><td data-page-node-id="HYYZkIIOa3Nc2MYW3UV66p">30 / 50 mm</td><td class="num" data-page-node-id="O1Voi9dNzH1W3EwYORQEHA">8 / 2 kg</td><td data-page-node-id="3CoAvG5tQj55s1KWdSJGcy">Mz 允许力矩 12.2 N·m（标准版仅 3.3）</td><td data-page-node-id="IMf6AhAharS9fYIQSQ3XOK">抗偏载工位</td></tr>
+    <tr data-page-node-id="5YEZQt7EDimQuRLwHK3Fre"><td data-page-node-id="RwfyEWAEgaZjbtG11T4lah"><b data-page-node-id="WaDEoylLTwUMVPupBGULIF">MCEA-4G</b></td><td data-page-node-id="M2XrJFdCjh5tCuF024TQWY">75 / 150 mm</td><td class="num" data-page-node-id="AHHvbv7N6Ldzgt9GqZ4KFp">15 / 6 kg</td><td data-page-node-id="bIYdk6TCyC4BlVol9sUFSo">导程 5/10；330mm/s；±0.02mm；峰值 7A</td><td data-page-node-id="4M6aNZ2DQF8c09DyFPY48i">大行程搬运压合</td></tr>
+    <tr data-page-node-id="SRjAjjZIHSIniTrdvVyK7v"><td data-page-node-id="hV0HTxdkDBQQimgZGg2ENZ"><b data-page-node-id="RZxCKsYZPjj9oWzP4y3gXL">RCEA-3M</b></td><td data-page-node-id="2khZ6HHcRZQtiUwJYdhCAq">30 / 50 mm</td><td class="num" data-page-node-id="tet14SMsdDPdoOPT4PZXuF">8 / 2 kg</td><td data-page-node-id="eAd75HF8TcNE2tzcMQyElI">出杆型，无止旋结构</td><td data-page-node-id="Mry9lFYLvVNFk5S7HS79Ia">空间受限的直推（<b data-page-node-id="jbcWWvA7PbzE7I9aJD0aTW">须外加导轨止旋+机械限位</b>）</td></tr>
+  </tbody>
+</table>
+<p data-page-node-id="rEL4FhyzIRUDe1jhzhOxz2"><b data-page-node-id="d33vZA2Jj7jPi1E8C6goPw">关键口径：</b>重复定位 ±0.02mm（部分 ±0.01mm，C5 研磨丝杆可达 ±0.005mm）；最大推力 200N；防护 IP40；交期 10 天；导程越小推力越大、速度越低<span class="src kb" data-page-node-id="ITzLVepP3pMh4c5pidRBB1">KB·entity-电缸</span>。</p>
+
+<h3 data-page-node-id="bCLi3gZvGqzgq7kYvIAnJN">6.3 音圈 / 直驱执行器</h3>
+<table data-page-node-id="tK0k8KFzhMueuSth5Hyrm0">
+  <thead data-page-node-id="LMm9kl87Qi9tA9Tjwle7Nf"><tr data-page-node-id="cMekmoxcU9tstJ4rnJZ1BN"><th data-page-node-id="PpYhTldITL6JhuVEYis7zY">系列</th><th data-page-node-id="Cgpb5zoFSHNCExbl8HB6lg">构成</th><th data-page-node-id="oYvVPZ3jY6ScVopTyfYZUa">状态</th><th data-page-node-id="AcXtFl9CkukQ5hEC51H75j">力控精度</th><th data-page-node-id="L5DygXfWIi1id9ekaPLWJz">典型工位</th></tr></thead>
+  <tbody data-page-node-id="hIRDL5eYYQZ6jRLnj2GR5N">
+    <tr data-page-node-id="Els8Iv0uoWITDgb9Hjr41y"><td data-page-node-id="7xAiJDxCEITLo7cXs7Shh8"><b data-page-node-id="SiVkDNFiq0JOqRFrFIRFCv">VLA</b></td><td data-page-node-id="U0srXCr1lt2FSvoatYihJM">Z 轴音圈</td><td data-page-node-id="EkIBg3uJKroCPMBN1tTBA0">在售</td><td data-page-node-id="n9HHFOmJEo7lOwEJxwdxel">开环 ±10g / ±5g</td><td data-page-node-id="DsAOxvmwqfVvbCiEfGWiE0">精密下压、贴压</td></tr>
+    <tr data-page-node-id="TLD7rvIxD7HPerzQdPbk8f"><td data-page-node-id="YznPjoLfJndhyeFxj74Xdj"><b data-page-node-id="G57diPWIs5c8MdIlkNRtPZ">DLARA</b></td><td data-page-node-id="xkADnAWyGBCxpFcCEk3xyH">Z 直线 + R 无限旋转（滑环）</td><td data-page-node-id="zUeBkB2v6oVbjgoBBToDqi"><b data-page-node-id="GBJLZaFfQDSMCVbtREGKPf">在售主力</b>（16/20/25/35 厚度全档）</td><td data-page-node-id="j7FqJh5LsoNWlZ4nuNMUOG">开环 ±10g / ±5g</td><td data-page-node-id="HFMvt3gs8ZIIwkwWpSbfmE">BTB 扣合、搬运+旋转（案例一、四）</td></tr>
+    <tr data-page-node-id="CoO15eRxQccsG8gkc6L9H1"><td data-page-node-id="AOyiYEnU7zGuC6mFfCNLak"><b data-page-node-id="gOyZ1GYrT8DyFxhz8W5BsW">DLSRA</b></td><td data-page-node-id="ajSthYfZEXQYQKeIL0ssni">ZR 经济型</td><td data-page-node-id="FHtruKmRSjCeErZo413qz9">在售（25 档）</td><td data-page-node-id="EYobXv15TJN72AjE67CXSg">—</td><td data-page-node-id="xAU21xMMzRvtylKpLvWrc5">成本敏感的 ZR 工位</td></tr>
+    <tr data-page-node-id="7E2FXEK7BPhVi19g7BH4Pu"><td data-page-node-id="otr2IAfj9BtMCKW5hITpjz"><b data-page-node-id="RRQAEue8nGFXuuL2mPJ971">DLE</b></td><td data-page-node-id="4aT4ufOgeFmJuLyOSlaOGT">直驱线性模块，79 厚度，48V</td><td data-page-node-id="DdGdB5VYcTXJlERH0rHwrz">在售</td><td data-page-node-id="3yX0LU1ZfMSnX0TPN5d6j8">仅水平无弹簧 / 竖直磁力弹簧下保证</td><td data-page-node-id="ohZWAkIpVmcvJjRRnWr6Pa">插拔老化测试（案例二）</td></tr>
+    <tr data-page-node-id="BtIbJqNz4qCONSjM87jyek"><td data-page-node-id="EI51tbb4V0FEfSsjhy8Iq8"><b data-page-node-id="msCdcgj4ZWzwzzDThhve1p">VLM / VLMF</b></td><td data-page-node-id="jB7exfG6fRuC02DZhGwFAA">圆形音圈，VLMF 带力传感器</td><td data-page-node-id="jzJLbjZHMXRYqDoyd75FbA">在售（50C）</td><td data-page-node-id="hUNpeKam08xdIyvqovRPUO">闭环 ±2g；VLMF ±1g / ±0.5g / ±0.3g</td><td data-page-node-id="YAAjT2euIbqY4gBYMReZrD">需要闭环力控的精密压合</td></tr>
+    <tr data-page-node-id="d8ydEriXXQucssXDofYmIB"><td data-page-node-id="DxSTFmHb3iMAv3yghv8tAX">VLAR / DLA / DLAR</td><td data-page-node-id="MNmZg7KUkblJCVmTDtLQ8z">—</td><td data-page-node-id="XaZJu9Km1wbZJHMRZsrqKA"><b data-page-node-id="UHmkXjhWyRxTQghOIJtkAL">已退市或更名</b></td><td data-page-node-id="eOCB67ZlJLSlR7WnppDyBe">—</td><td data-page-node-id="MMwhzvqZylDaH47HI7VHaH">仅售后维护场景，新项目勿报</td></tr>
+  </tbody>
+</table>
+<p data-page-node-id="IHxmE77llHXngxlfNvfmTX"><b data-page-node-id="BTTcjRwu4wCkHWtQuAnSyr">关键口径：</b></p>
+<ul data-page-node-id="VDEree84fVZuJuUDlIDyFP">
+  <li data-page-node-id="D9OmCYmVVnMDYbAQy4twRX">命名：<code data-page-node-id="xHwu7WB7SRkVCiaaWHV9gw">VL</code>=Z 轴音圈 / <code data-page-node-id="JZoW7FieTIbC8a1AB049kC">DL</code>=Z 轴直线电机；<code data-page-node-id="3jqKiqBwNXg20wzdLhOKPD">A</code>=无 R 轴，<code data-page-node-id="GXI1HghKA0PunSenjkBb42">AR</code>=ZR 一体<span class="src kb" data-page-node-id="F3Dnh6hAT39WdBmSxqONrA">KB·entity-音圈电机</span></li>
+  <li data-page-node-id="TWJmb47RRycLdtZTrexi4F">接口码：<code data-page-node-id="axKlXTPWsWEwVKxs0sCEGH">B</code>=底部接口不带气路，<code data-page-node-id="98QI7WAKpxFVTQFbLIaEtZ">BV</code>=底部接口带气路（真空取放/吸嘴，负压 ≥-90kPa、流量 ≥6~8L/min）<span class="src kb" data-page-node-id="6gGs088Bb5WbshSSxtON3x">KB·entity-音圈电机</span></li>
+  <li data-page-node-id="u9bX2ZwNDidg46iUnXf3QE">编码器：ZM2 磁编 1μm / ZH1 光编 0.5μm<span class="src kb" data-page-node-id="6KMEvLLVj5yUd49w7v3iQx">KB·entity-音圈电机</span></li>
+  <li data-page-node-id="YIFp1ozNjXpKs4IDpZgCU2">安装：垂直向下为常规；<b data-page-node-id="6HLqTp4vtwrqTmdAaAGbBx">水平或垂直向上出力可能不够，需去弹簧、减负载</b>；侧向力：线性 ≤2N，ZR 不建议侧向受力<span class="src kb" data-page-node-id="xDvqhhTnJAvU6iAViyBQBy">KB·entity-音圈电机</span></li>
+</ul>
+
+<h3 data-page-node-id="utwHT5Oq3nTI7wUVv7Nylh">6.4 驱动器选型（报价别漏）</h3>
+<table data-page-node-id="k6Kgu2Kfsl7vPuvsSnhP1N">
+  <thead data-page-node-id="USRX2B8zjtF2r0JuDBbxqa"><tr data-page-node-id="4N4TbICFaQlFP1ixHAQwLX"><th data-page-node-id="bJ9fsr7VWJFWC2ht6g5AYq">驱动器</th><th data-page-node-id="QIuhknCxpEjsb0LFtMORB9">轴数 / 通讯</th><th data-page-node-id="NekYsAIcPN8wP22tMHHgb1">配套</th><th data-page-node-id="w8t0h6DKzOD520IEdLhWyV">状态</th></tr></thead>
+  <tbody data-page-node-id="YItfDucekau6EEDaa9x22A">
+    <tr data-page-node-id="D6I0NnkSAObiSwoKhTzgow"><td data-page-node-id="GVCVolyFxOjCWhxdmOTFS5"><b data-page-node-id="kWppUJqbY3AF25OXWlKnVF">SAC2-NP1</b></td><td data-page-node-id="HwfXTk8XAobPHDfhm2oxqU">单轴</td><td data-page-node-id="65ddvzYzqvp0CShWC7Ojy2">单 Z 机（VLA / DLE / VLM）默认</td><td data-page-node-id="xjIMv8l6xXTlDuA8dWVsd0">在售</td></tr>
+    <tr data-page-node-id="CFeub0rzvofkfhfqnpW4gp"><td data-page-node-id="KXknSQg39l4rw70M2rIo0Z"><b data-page-node-id="tCtq0N4GguWtR6RiPDVtgK">SAC-NP2</b></td><td data-page-node-id="5QizA6KTGWjYfTiK8veU80">双轴</td><td data-page-node-id="CT9vRXPoKNUUURm2koRCsm">ZR 一体机（DLARA / DLSRA）默认</td><td data-page-node-id="a1NghFrJrrHMACAae3Vjs1">在售</td></tr>
+    <tr data-page-node-id="xuavkV7bp4JNjORZWtA1k2"><td data-page-node-id="gDopk3D9xexuRxEMlCVY8Y"><b data-page-node-id="YHcuKGLDnH1UvG0ZnXua8o">SAC-NP4</b></td><td data-page-node-id="5or1eWt5rdETRndLvlzPSg">四轴</td><td data-page-node-id="R5zPwbNgdnhHFQsvB7LplD">四轴需求</td><td data-page-node-id="G3VOdr5TavxYlYtwYWaAxH">在售</td></tr>
+    <tr data-page-node-id="CQzwQcZ88DLGqBDp3Xt4BH"><td data-page-node-id="ErJn2ABcrFchdHDsMbkgq8">SAC-N2</td><td data-page-node-id="HGccXCfvgG0fgot8tn3oHg">双轴 EtherCAT</td><td data-page-node-id="V3CeUTbvr7CTAB3idYmiWt">老项目 / 案例二在用</td><td data-page-node-id="1nH5uP9s1QOtIGcGHraa91"><b data-page-node-id="FrYwswEFP0dnQ7J77x8WRg">⚠️ 退市中</b></td></tr>
+    <tr data-page-node-id="UEhum2Xyass0JfW4WmV9n3"><td data-page-node-id="Mb7rdoH8TQ157G4ZHowQJc">SAC-S / SAC-N / SAC-NF</td><td data-page-node-id="YnAjwNZjlehDNpulyivCwb">485 外驱</td><td data-page-node-id="1pqppoWSyYAA4Yu86MdjxG">外驱-485 型电缸</td><td data-page-node-id="sZ6JZEbsHgeMQT1oIfbs0H">SAC-S 须配泄放电阻</td></tr>
+  </tbody>
+</table>
+<p class="spec" data-page-node-id="O2WB4WUieRDjOG9xdeMpoO">来源：<span class="src kb" data-page-node-id="xd2DDIcbJnj9eJmCChSbii">KB·entity-音圈电机</span><span class="src kb" data-page-node-id="1klAatGmRI05sZALHOuaFP">KB·entity-电缸</span><span class="src kb" data-page-node-id="Cd7VUz0O1GBmdR18nvxsEc">KB·entity-驱动器</span>。EtherCAT 细分型号：SAC-NP2-EC-U-03A1-03A2 / SAC2-NP1-EC-A-03A2。</p>
+
+<h3 data-page-node-id="box9rypVhD0yYmEqi3IC27">6.5 实测性能参考（谈节拍用）</h3>
+<table data-page-node-id="nLcHHK0f0e9qEGDFGM47UA">
+  <thead data-page-node-id="w5aTHEumIE69BMwQkSJnGs"><tr data-page-node-id="F6C4A57coKOhjk0PZImxuL"><th data-page-node-id="DLn58tVZZyaYRqb7B9n6IY">测试对象</th><th data-page-node-id="BvaFJYHw4DgJ3d5ea8lEJn">条件</th><th data-page-node-id="duHg3LH7HxC7kYmoQiFWAq">结果</th></tr></thead>
+  <tbody data-page-node-id="YGsQBLNT65wlLCYbACmrGP">
+    <tr data-page-node-id="xQJYYB3hqYFr7IVCSeMo6S"><td data-page-node-id="JkKE5KzBIH0xtkhuH9tk83">DLAR-20-40-H1（直驱）</td><td data-page-node-id="t2xwDNLmo11zpTAhz7fXgs">30mm 行程、1 m/s、空载、SAC-N2</td><td data-page-node-id="d46xb7Ghoz2zKOgOSdx0Tt">3g 加速度：单程规划 60.75ms + 整定 ±0.05mm 24.5ms ≈ <b data-page-node-id="TB1HNpyxzvoBaU0C9shvPQ">85ms/单程</b><span class="src kb" data-page-node-id="pYtuBHJcZijk02JOhDCErZ">KB·性能测试-直驱</span></td></tr>
+    <tr data-page-node-id="a5spt8zX63vXmbrU1fxdbh"><td data-page-node-id="5DLPrAHjOcr5NKonmQTkxW">MCE-3G / 3WG（电缸）</td><td data-page-node-id="6rkSVBUJ88bCichHiMemSh">50mm 行程、最大速度、满载</td><td data-page-node-id="ZfMNzC47AiNTXJCyT7GPjt">最大速度 125mm/s，最大加减速 1655mm/s²；单程约 <b data-page-node-id="6uuqOlnf3FKpA3ME2IXGFF">650–850ms</b>（竖直向上满载去程达 1183ms）<span class="src kb" data-page-node-id="TMidiCFSScH4nxkUT4sNBE">KB·性能测试-电缸</span></td></tr>
+    <tr data-page-node-id="HDg8U49ByFKCtguneR73ev"><td data-page-node-id="jVb25e9xCqQyNbwsN8H13H">RGI-100-14（旋转爪）</td><td data-page-node-id="ikvk4sO8Vnkh04trD8DZn4">6 档旋转力 0.5~1.5 N·m</td><td data-page-node-id="YA1eQQ1mMeZr2sR0MC8kJQ">实测转矩偏差约 <b data-page-node-id="HnClsic3Ua77K11DARZlAl">1.4%</b>，力-电流线性良好<span class="src kb" data-page-node-id="31CDTIUAGw31ucRXCAez5a">KB·性能测试-电爪</span></td></tr>
+  </tbody>
+</table>
+<div class="warn" data-page-node-id="6Y89g5gjhaKpfFcpPvqdEa">
+  <b data-page-node-id="ntk9kXvsqBB8ATENLsDjQU">⚠️ 以上均为实验室「性能基准参考」，原表明确标注"仅供参考"，不是规格承诺值。</b>
+  且电缸那组数据大量条目是在<b data-page-node-id="ZQehsTm5FHLlZYsHd3G4J3">极限工况</b>（速度/加速度/推力 100%、额定负载）下测的，正常工况表现更好，但反过来
+  <b data-page-node-id="8tVdecRYEXmq7tb1KTpnWM">客户如果把参数设到极限，就会出现类似异常</b>。
+  例如：6kg 水平满载时 MCE-3G 部分点重复定位精度 &gt;0.02mm、CPK&lt;1.33；推力设定 1% 或 100% 时输出推力不稳定<span class="src kb" data-page-node-id="EvtPZGeaLmOOej8QjUppBj">KB·性能测试-电缸</span>。
+  <b data-page-node-id="U79AAdHJRgORU5lf7n4g3P">谈单时给节拍要留余量，并提醒客户不要把速度/推力长期跑在 100%。</b>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7" data-page-node-id="gLghKofy8TQo5ULH1lA00L">7. 方案配置方法论：把工位拆成动作序列</h2>
+<p data-page-node-id="yNf4uEotD3R1GcbCv8ozbg">四个案例跑下来，能抽出一个可复用的四步法。面对任何新工位，按这个顺序问客户、配型号：</p>
+
+<div class="flow" data-page-node-id="qeO8MwkLkkd1FUEyxCU0K2">
+  <div data-page-node-id="zDbkuyIG649Dl2jLElEd3z"><b data-page-node-id="GnAeQebrcp5zgKTWKYqaGh">① 拆动作</b><span data-page-node-id="D4Q0suvAB93RsEq0j6RGN2">搬运 / 夹持 / 旋转 / 压合保压 / 纠偏</span></div>
+  <div data-page-node-id="z2HyEcg9riZvRFPaRdVQWb"><b data-page-node-id="JqOUAYlXPASoSiWRHRe4q0">② 配执行器</b><span data-page-node-id="O5MNXl49WJeENVo06p6pwX">直线→音圈直驱或电缸；夹持→电爪；夹持+旋转→RGI</span></div>
+  <div data-page-node-id="i8HPbTOsoDetDW3AKrUEqB"><b data-page-node-id="hGiveCFEeQlNwxTjhyGvZj">③ 算力控</b><span data-page-node-id="KyCmpUxIE8F7nunYYZAqFP">要不要软着陆？力控精度 g 级还是 N 级？要不要曲线追溯？</span></div>
+  <div data-page-node-id="HwXYONoAekALzCZ5FBlofp"><b data-page-node-id="2CNe6NMqxBBcJwPq3KCMgk">④ 定通讯</b><span data-page-node-id="FiGvk3CGgXoG5E3l185DJq">485 / IO / EtherCAT / PROFINET；485 单总线 ≤4 台</span></div>
+</div>
+
+<table data-page-node-id="S7gaACTlbvq4fn9RHPXXSu">
+  <thead data-page-node-id="AH7RpTvoZUXmqzMP0NUxy0"><tr data-page-node-id="F7CiDIyLCK5TLvv5aLCpuY"><th data-page-node-id="hPZB6Vgi4J9l4qgobo6UWR">客户说的是…</th><th data-page-node-id="8WjH4i570h42mFnBxCcLzz">实际动作</th><th data-page-node-id="6azs4nASxRhz78XFTeZlGt">优先推荐</th></tr></thead>
+  <tbody data-page-node-id="dcSxLeBYcbeWLOCe8wMDiN">
+    <tr data-page-node-id="5NEiYDhGBkoyKRAaT8XrnR"><td data-page-node-id="kblBtHswt4PfZEQEQmKDB8">「要压下去但不能压坏」</td><td data-page-node-id="dOOsIYsZhsIAPFYm7y7Zn9">软着陆 + 恒力保压</td><td data-page-node-id="bhpzrM5TyCIhxpop31MkTG">音圈 VLA / DLARA（g 级）；或电缸 MCEA（N 级）</td></tr>
+    <tr data-page-node-id="crsiRvuSwF5NUrrxMvU4tF"><td data-page-node-id="HMFwaF1DRO9xxiaujDRDtQ">「夹住了还要转一下」</td><td data-page-node-id="5C747Pc1pEdREGEPmMgm5A">夹持 + 旋转耦合</td><td data-page-node-id="yFSjluS26OCbO3qERFoW4m">RGI（要绝对角度选 RGD）</td></tr>
+    <tr data-page-node-id="RmsqFibNnfJ61E2DQT2ppk"><td data-page-node-id="f8PWbl6cBHG8HFRaNcg4dL">「装上了但不知道装没装好」</td><td data-page-node-id="9PB8ji5XCW4XJwufDHLxM6">过程力-位监控</td><td data-page-node-id="gzenqdBbK37b0jrAWlTsj0">音圈/直驱（无传感器力控）或 VLMF（闭环力控）</td></tr>
+    <tr data-page-node-id="WbOdh6ad3OvGnb1w4Ksw9l"><td data-page-node-id="o58OwI9vqCWCv16TiE3mQD">「反复插拔/按键，要测寿命」</td><td data-page-node-id="5lAAabzSUOPofcEpb8hPjp">高频往复 + 力控</td><td data-page-node-id="AVR9AE3laQdxMHn5D5iKJE">DLE 直驱线性模块 + 驱动器软着陆</td></tr>
+    <tr data-page-node-id="RnklFKqjD9TRPv5aADbDvL"><td data-page-node-id="cNF9UJR0jUxzzY3ETi3KLd">「位置要准、力不用太精」</td><td data-page-node-id="ueNWLy4tcTBAEU4XJria85">点位搬运 / 推压</td><td data-page-node-id="4GvCKFOEecSSEYe52EYziw">电缸 MCEA 系列</td></tr>
+    <tr data-page-node-id="ZcHVcHcBGCeAmbLzSyRDCb"><td data-page-node-id="SazJLJgp5bWaasOIutTyBF">「空间很小」</td><td data-page-node-id="ePgDe7bcud3xcAvPUie3ii">紧凑集成</td><td data-page-node-id="7ABu2JQF3LJGmHABq5BQZH">MCEA-3G（宽 35mm）/ PGEA（薄型）/ RGI 一体化本体</td></tr>
+  </tbody>
+</table>
+
+<div class="note" data-page-node-id="4IvhwfAmAnyClS0BVDz7aW">
+  <b data-page-node-id="iotry8ENnLr2hlcHU9dHFF">报价三必问（避免漏项和后期扯皮）：</b><br data-page-node-id="kwOPw8I5PF0GGz4NH964Ll">
+  1. <b data-page-node-id="5zf6By1ppTvnjcFIJ8LEGd">驱动器配了没</b>——ZR 一体默认 SAC-NP2，单 Z 默认 SAC2-NP1，这是最容易漏的。<br data-page-node-id="7cghZdimP9ChfRtzQ1qdcV">
+  2. <b data-page-node-id="k7WIJ3HC3pYJprEscX5HPJ">通讯方式</b>——485 / IO 标配，TCP/IP、USB、CAN、PROFINET、EtherCAT 需选配通讯转换模块；485 转 EtherCAT 用 M2E-B1-1（1 接 1）/ M2E-B1-4（1 接 4）。<br data-page-node-id="6KhMtaQqa9aoIkgk1yOqc4">
+  3. <b data-page-node-id="Bpcnbrx1Rdk0jCVVdELnSZ">线缆与接口码</b>——音圈动力 ~7mm + 信号 ~8mm 两根，拖链弯曲半径 ≥8D；真空取放选 BV 气路接口。
+</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8" data-page-node-id="3ANF8gpKnbc5m7tjC8zvOR">8. 型号口径核验（对外承诺前必看）</h2>
+<div class="warn" data-page-node-id="NuB35FUy5JKuc1uBGTQGlW">
+  下列条目存在<b data-page-node-id="bv3PatSXopBhKG0eRklHds">PPT 与知识库口径不一致</b>或<b data-page-node-id="vT8S3LDzRKnAxx5qcLVtcg">知识库未收录</b>。<b data-page-node-id="4zuATq190eVTMzTgdA5esD">销售对外承诺、下单、写方案书前必须逐条确认</b>，不确定就问研发/产品，不要凭推断答复客户。
+</div>
+<table data-page-node-id="iKG9vQlnq2NlJnIxpxHd65">
+  <thead data-page-node-id="P97daG04hHaoB8BhCTiqFK"><tr data-page-node-id="WonD3q5xqu1sHsC1EG4Si6"><th data-page-node-id="0d8Fv9fjaij5jAtq9Y75iG">#</th><th data-page-node-id="HrH1LoEwacT0BHKmLIn0sf">问题项</th><th data-page-node-id="K57ujQTTM63h4ymiAWLr29">冲突 / 缺口</th><th data-page-node-id="VCxBGJJAFrn4mDVXFtyRJQ">建议口径</th></tr></thead>
+  <tbody data-page-node-id="FpiKgDhnPPKovjc87HuCHS">
+    <tr data-page-node-id="O0BA0msYHcJtyJPRkP7bTB"><td data-page-node-id="ZNGBGqkbB8E7HaFHJDrghd">1</td><td data-page-node-id="sUyN9SxdhDvQ5eVp3kLnYo">MCE-3G / 3WG / 4G</td><td data-page-node-id="GxDwoGURJZebOKTxI34qfn">PPT 用旧命名，知识库现售为 <b data-page-node-id="80oBCdLmOPazGAmXmja4oJ">MCEA-</b> 前缀</td><td data-page-node-id="Gts1pFNhnSdKJ3Dc6iHHEj">新项目统一用 <b data-page-node-id="QYUv9msOnpcKn8iBisH8gy">MCEA</b>；安装尺寸不变可无缝切换<span class="src kb" data-page-node-id="a9AnnukmIU4YjVtanPmv8k">KB·entity-电缸</span></td></tr>
+    <tr data-page-node-id="wTd0p4eUdldJZXAynTodmY"><td data-page-node-id="zCmHKJfl2xvloURErPCrcM">2</td><td data-page-node-id="FKZ9oqEttAIgDWAdf7OD3S">DLAR-35-50 / DLAR-20-40</td><td data-page-node-id="AnJxDkALzhEu8jv7Jdke5A"><b data-page-node-id="s1v1DQrVyUNECs6bAEBQLs">2025.06 已更名 DLARA</b>，旧铭牌仍在役</td><td data-page-node-id="w8lT8DsiGyyVjOlCc0XdBV">新单报 <b data-page-node-id="jT2BqYvEcZvTeFqujJe25n">DLARA</b>；售后遇到 DLAR 铭牌按同系列处理<span class="src kb" data-page-node-id="z8QOeaAEN7a84cieLiRRQB">KB·entity-音圈电机</span></td></tr>
+    <tr data-page-node-id="xAAHFnpC5tZ1u8TAPeWB04"><td data-page-node-id="G3KcMhL4b7TZoKdcvF9lbQ">3</td><td data-page-node-id="EhnyLgExmEm7LR3CLsuHC4">SAC-N2（案例二在用）</td><td data-page-node-id="sTHEHtXXsNnWqQKd6SF2x2">知识库标注<b data-page-node-id="4CKKVwg3RQfyaHwgk0UOgo">退市中</b>，PPT 仍作为方案卖点</td><td data-page-node-id="66sKrrPRGFQNcYGA7ziQF3">新项目报 <b data-page-node-id="mxtqzhcGuqPwBd53KOSUdb">SAC-NP2 / SAC2-NP1</b>；并确认软着陆参数迁移</td></tr>
+    <tr data-page-node-id="ZWE5jmgrAeLzEdvtSHBN4R"><td data-page-node-id="P3NK52neHy2Almjt5TSFGC">4</td><td data-page-node-id="T6kmdTG7HjXggxCIESF71A"><b data-page-node-id="XKYjXk9uLdCHhVtkzSncRc">LARM</b>（旋转电机）、<b data-page-node-id="djt6rpU5Ro6HBXjl4QbDMc">MEP</b>（单方向位移平台）</td><td data-page-node-id="1ZuaGkqiEOPbyTVT30B2ai"><b data-page-node-id="eGCPeAJSVzqkwUvx2CSugh">知识库未收录，无规格数据</b></td><td data-page-node-id="JGDcsXmrL5TSFEFvQpKtkv">⚠️ <b data-page-node-id="1nbUtpDfdzyFQ7cr5t0d9Z">不能确定</b>。需要参数请向研发/产品确认后再对外</td></tr>
+    <tr data-page-node-id="1dP3KiDsPuETIoNC7t8w1P"><td data-page-node-id="SSDHa5h8AWQabnjEcSq8zj">5</td><td data-page-node-id="wEWslhUCj3yPYS8i8ni7Vf"><b data-page-node-id="8oob6FvFfG51BZkUj7FYEY">LCE</b>（X 轴位移直线电机）</td><td data-page-node-id="Tno2oj3QRV0ECJxIYvUAYy">知识库仅记录为<b data-page-node-id="m4SJYbpKRP1bVTiuwTV70C">老版电缸</b>（LCE-5ML），与 PPT 中用法是否一致未确认</td><td data-page-node-id="OBpszyOhlgvEf37Gwvqd8X">⚠️ <b data-page-node-id="nlFOFKcBcPvbzK2ivV6ViC">不能确定</b>，需确认型号全称与规格</td></tr>
+    <tr data-page-node-id="puMcFxEAYyiBR7C1AREowi"><td data-page-node-id="R7kfeOLkg30wyhArojIOGw">6</td><td data-page-node-id="VlFrLawXVv8PoPDUBRUIxI">PGE-50-26</td><td data-page-node-id="CsHOVNl0ZzBMKUTlZUwEl0">知识库主推 PGE<b data-page-node-id="pSetPDdKxRAxUOBGxjI7Ik">A</b>；PGE 与 PGEA 的差异与现售状态未明确</td><td data-page-node-id="TH9GACrhLCqsSF7e4PDBTB">⚠️ 下单前确认是否应报 PGEA-50-26</td></tr>
+    <tr data-page-node-id="OyGTkv2wQTtvisZYH3crA2"><td data-page-node-id="zeeylmutDJpcFNdywDIN75">7</td><td data-page-node-id="BMTrohuKc93MVrFPkcs0Pk">案例四工程段归属</td><td data-page-node-id="Y5NXYkQjzocU2mKwFZfFNh">PPT 封面页（P49）标 <b data-page-node-id="yBXNzu9GtFUzwRlPvotR03">AE</b>，正文页（P50–P53）标 <b data-page-node-id="7AKlOwKoHKU80qjOGRbNng">ME</b></td><td data-page-node-id="HJNRZG9dnpPMnuBakQEVj6">对外统一按<b data-page-node-id="zCDYQ7CmWed0ji9e0VzJZq">装配类（AE）</b>表述更贴合工艺，但如需引用 PPT 页码请注意此差异</td></tr>
+    <tr data-page-node-id="6IErjjkxOomuCmAMyvPiwB"><td data-page-node-id="zJEcjcwces9ymAslw8VZjs">8</td><td data-page-node-id="jYuFvoybjXkeAWDAXPr8mD">市场数据年份</td><td data-page-node-id="o7mLF2LACFRTzLL7Ejlms3">P13 写 2024 / IDC；P14 写 2025 / TrendForce，标题相同</td><td data-page-node-id="S5A0gCckjzXZRHdDUkc2VM">引用时<b data-page-node-id="xh2BJQ0Nd3o1yAsgOhpKfb">二选一并同时报年份与来源</b>，勿混用</td></tr>
+    <tr data-page-node-id="6edcQZJEn9j5HFhON0vB1E"><td data-page-node-id="mGOHgIJb7TPeiABNDIg2tB">9</td><td data-page-node-id="3m3uvKpDvpkm8ltrWw2q0C">P56 客户价值量化</td><td data-page-node-id="WfZzvwRuB3Qe5GPTWoG9HA">无测算方法、无基准线；两项表述不完整</td><td data-page-node-id="ljdR0YwDqf2SYBt3eGDpan">只讲趋势不讲绝对值；「5–10」「0.2%」两项<b data-page-node-id="67MMwXcilw2Gx4w7y0L1p3">暂不外引</b></td></tr>
+    <tr data-page-node-id="bqCkg99sPM68qcURHQlVBq"><td data-page-node-id="01DA2VLfMJQQXTz8lqCipf">10</td><td data-page-node-id="gS067rrQiosWt8dHBLghnn">「卡扣贴合度 &gt;98%」</td><td data-page-node-id="ub1qMA9TlZiCHCHC8MyZfG">无测试条件、样本量、判定标准</td><td data-page-node-id="xUq3gVMy73aJo0o3V3uOLp">表述为「测试状态下」，并说明需按客户线体复测</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9" data-page-node-id="LWMZjHhpXPx9ed8uIAaVK9">9. 附录</h2>
+
+<h3 data-page-node-id="k1Y98eFalzz3eihssDwX6R">9.1 术语速查</h3>
+<table data-page-node-id="gKTAItZrQPap188VNXmMik">
+  <thead data-page-node-id="zYxYB1VWkJk40qhQXOhnRd"><tr data-page-node-id="ZHU3tF21Cpz6PW24eYhu9d"><th data-page-node-id="18j9vNdIpqovtYMYqazivG">术语</th><th data-page-node-id="Aqkbu0DD7hYzyVPGBaaoSk">含义</th></tr></thead>
+  <tbody data-page-node-id="CilMAm6heNDWFzyDJBF1tJ">
+    <tr data-page-node-id="mN1ZtUzDBH1siTABCKfKWd"><td data-page-node-id="EOVlS3HwgD8HedRwMDwS31">ME / AE / TE</td><td data-page-node-id="NFzCRUCsjGGCrBPCul4RFj">制造工程 / 装配工程 / 测试工程，手机厂按工程段划分的三大环节<span class="src" data-page-node-id="Fpq6L7fhrIgnrYxtAXH4Gh">P17</span></td></tr>
+    <tr data-page-node-id="MyyKPwPHJ43aFA9zHUhyMG"><td data-page-node-id="ib5H1Q1VaMkAkuDytEWcTB">BTB</td><td data-page-node-id="syTAuBaHi6OY1td4kD28H4">Board-to-Board，板对板连接器；BTB 扣合即软排线端与主板座的精密对位压合</td></tr>
+    <tr data-page-node-id="E6POGii4cjVX5IJVX6smaf"><td data-page-node-id="37b9QDgzbMcyumwnPxoN4u">软着陆</td><td data-page-node-id="ARxu3wKamPminKWb7Q3Snl">高速接近 → 低速接触，以极小力触碰工件表面，避免力/位置过冲损伤<span class="src" data-page-node-id="FZGYAuQn8i3D2CwiHOgPxu">P34</span></td></tr>
+    <tr data-page-node-id="VEc0YZOktHCnJuLrR2ZQdQ"><td data-page-node-id="QmrHhPTIfrKNvrt73xhcfC">开环力控</td><td data-page-node-id="1nSs3sHOnI0HzfAaQ2jse7">不做外置力传感器，用「两段位置 + 电流限制」实现力控<span class="src kb" data-page-node-id="GYK9gKiftbiaMD0UJEuKLa">KB·concept-开环力控</span></td></tr>
+    <tr data-page-node-id="NOKG1phQOKAHKhCz5TmeNR"><td data-page-node-id="aVbExW8PFhSkPqgcklAILh">ZR 一体</td><td data-page-node-id="YHFDOsZ01c1KUDEvnKjKf3">Z 轴直线 + R 轴旋转集成在一个本体，R 轴内置滑环可 360° 无限旋转<span class="src kb" data-page-node-id="PSyfBaA7DVQHtpeK05cceU">KB·entity-音圈电机</span></td></tr>
+    <tr data-page-node-id="GGiCxvfvN9fyPz2CtSaqx5"><td data-page-node-id="8yxJVo4RyRPMxqhpY1zMax">EVT / MP</td><td data-page-node-id="FEwcw0APCmKP7ARCLxQPFJ">工程验证阶段 / 量产阶段（手机行业 NPI 流程节点）</td></tr>
+    <tr data-page-node-id="3HKZrUXWUVyVfDuFf26Obs"><td data-page-node-id="v3YbVN4Q8FzRMBb9ZFKrBD">QT</td><td data-page-node-id="74vj25qSfxoNWqLDT7qSeY">Quick Test，快速测试<span class="src" data-page-node-id="YShLFPkc3e5pJwaXbqSK3r">P26</span></td></tr>
+    <tr data-page-node-id="IAiADeeJtTI9kSJMsWKqgV"><td data-page-node-id="je49JV9imYckmhFV98EuyM">C5 研磨丝杆</td><td data-page-node-id="5B8d1WjFpFOB8r5VdaM5iA">高精度丝杆等级，电缸配此丝杆重复定位可达 ±0.005mm<span class="src kb" data-page-node-id="Rge1pLanDrknu40LdeJAiM">KB·entity-电缸</span></td></tr>
+  </tbody>
+</table>
+
+<h3 data-page-node-id="kMODol38PlxHUf2ujfVzTJ">9.2 数据来源清单</h3>
+<table data-page-node-id="1em8yoQ0yNMAV6SDQgG7Cf">
+  <thead data-page-node-id="GGaMwCZfmwe1T1o6VTGV8J"><tr data-page-node-id="lonlS7hrO1M5rBEX8TiRYc"><th data-page-node-id="M16nUAUOeHzHuXgymXmNNe">来源</th><th data-page-node-id="HT6QxYUwWY67kOcyqITQO0">说明</th><th data-page-node-id="EfS2ZHHLkA4TK6fkH92Fsn">路径</th></tr></thead>
+  <tbody data-page-node-id="5gb2p1P0aRAaUZ0HWuSueb">
+    <tr data-page-node-id="yIwJWfv2KYjhCZiBGFNeDt"><td data-page-node-id="aqvsqFlJj3tEr0YTFrLzRZ">附件 PPT（61 页）</td><td data-page-node-id="r3JJgD42t4OPINVkiSDhJu">《大寰机器人-手机行业方案思路.202607.pptx》——行业趋势、公司背书、四大案例的主源</td><td data-page-node-id="ubwNTJgHQfu6QO6MAW2DEF"><code data-page-node-id="SKChKbXF0Fyd66lRg43HHF">D:\WeiXinFiles\...\2026-09\</code></td></tr>
+    <tr data-page-node-id="oB9YHPfFZNlTXc8BBpl30R"><td data-page-node-id="xg8ModEYa8swMVrFc6RH8c">IDC / 国家工信部</td><td data-page-node-id="ITUFaceksJkE3f8F72Rd8b">PPT 第 13 页引注，2024 年出货量数据</td><td data-page-node-id="uqYeBI5a7EttYV953xMjyC">转引自 PPT，未做一手核验</td></tr>
+    <tr data-page-node-id="pc38HC932dgIX6ZcJaWg94"><td data-page-node-id="jgyKTYheTWHoMABTbXGw2O">TrendForce</td><td data-page-node-id="2ZdzR5GT1Dcn3JY9NQPbWa">PPT 第 14 页引注，2025 年产量与 2026 成本走势</td><td data-page-node-id="rhT2zLbiZBqM4Z2KzqGsq3">转引自 PPT，未做一手核验</td></tr>
+    <tr data-page-node-id="jewhey8ElhECILPzlHssGW"><td data-page-node-id="YQonhZHkJnrJcg2c64FUUR">DH_DataBase 知识库</td><td data-page-node-id="uJiQ8u3nszAfy4RixK4g2R">59 页 wiki：产品线实体页、三本选型手册编译页、性能测试数据、FAQ TOP20 统计</td><td data-page-node-id="s4R2kcEZA119xPZqxP8TbG"><code data-page-node-id="RKYzoXg8atxiiMsVAE8X7t">D:\AI\DH_DataBase\wiki\</code></td></tr>
+    <tr data-page-node-id="GSPK9NpwelmaJiU1bUypYo"><td data-page-node-id="l8CjNTM0yjCJZej7FPwuBS">选型手册原件</td><td data-page-node-id="KfoRTWUiiGOdKRnt2qrDXK">电爪 CN-2025.08 / 电缸 CN-2025.10 / 音圈 CN-3.3-2025.10</td><td data-page-node-id="LSRDOnFS20848dLqtFnAOz"><code data-page-node-id="ZbAaDb0Ok3oDuiG8l8N3gA">D:\AI\DH_DataBase\raw\manuals\</code></td></tr>
+  </tbody>
+</table>
+
+<h3 data-page-node-id="5FfzUqg6F0opmvltgu8QBt">9.3 对外引用客户的注意事项</h3>
+<div class="note" data-page-node-id="3DvgU8G90Ns3fyZ6TBbkIS">
+  PPT 中明确的客户名只有 BTB 案例的<b data-page-node-id="P0VyShLOpCFX74d4TqJRk8">「先导、富士康、立讯 等」</b><span class="src" data-page-node-id="A7GAHT1oQbRVDaHGUcsw2q">P31</span>；
+  案例二 / 三 / 四只写终端产品（iPhone），未点名客户。
+  <b data-page-node-id="SDUkXcv1BAW5tZHailbXuU">建议：对外宣讲如需引用客户名称或终端品牌，先确认是否已获授权</b>；未经确认时一律用「某头部手机终端厂商 / 国内头部代工厂」替代。
+</div>
+
+<h3 data-page-node-id="WPEpsg4u2pAqFNlbhvvrI1">9.4 未覆盖内容（本手册的边界）</h3>
+<ul data-page-node-id="sTdqplfC55PytpVSZvHFdJ">
+  <li data-page-node-id="o07g4AtDxmijeda8EIBguX">PPT 第 24–26 页的<b data-page-node-id="7mglSALxMoD4f6qezAoDwe">工艺图谱为内嵌图片</b>，图中文字未提取，本手册未还原完整工序清单。</li>
+  <li data-page-node-id="R11Z6fKdys2iqC4XxnskR7">PPT 第 2–11 页（公司发展史、团队、知识产权、制造中心）为品牌背书内容，本手册未展开——需要时直接取原 PPT。</li>
+  <li data-page-node-id="L4idhNbwWeA9A98zPwHbVz">本手册<b data-page-node-id="Dlu7UPqDGl7FPihRZHDYWD">不含价格、交期、商务政策</b>，也不含竞品对比与异议应对话术（按 Fly 指定范围，聚焦案例与选型）。</li>
+</ul>
+
+<footer data-page-node-id="fN6YszDi1RoOPLAUgYoHgN">
+  大寰机器人 · 手机行业销售培训手册 ｜ 版本 2026.09 ｜ 编制 2026-09-07<br data-page-node-id="9ppCuyYtoucuYMJpe7uTkw">
+  主源：附件 PPT《大寰机器人-手机行业方案思路.202607.pptx》；辅源：DH_DataBase 知识库（wiki 59 页 + 选型手册 3 本 + 性能测试 3 组）<br data-page-node-id="efY3ceCAOgsW7XSOdorf71">
+  内部资料 · 对外引用数据前请先核对第 8 章「型号口径核验」
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120, idx = 0;
+    targets.forEach(function(t,i){ if(t && t.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

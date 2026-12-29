@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAC-NP2 伺服调参手册 — PID 与速度前馈滤波（新人学习版）</title>
+<style>
+  :root{
+    --ink:#1a1f2b; --ink2:#3d4657; --ink3:#6b7688;
+    --line:#e3e7ee; --line2:#eef1f6;
+    --bg:#ffffff; --bg2:#f7f9fc; --bg3:#eef3fa;
+    --brand:#1d4ed8; --brand-bg:#eaf0fe;
+    --warn:#b45309; --warn-bg:#fef6e7; --warn-line:#f0d9b0;
+    --bad:#b91c1c; --bad-bg:#fdecec; --bad-line:#f3c9c9;
+    --ok:#15803d; --ok-bg:#e9f6ee; --ok-line:#c3e5cf;
+    --purple:#6d28d9; --purple-bg:#f1ebfc;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg2); color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:32px 24px 80px; background:var(--bg);
+        box-shadow:0 1px 3px rgba(20,30,60,.07); }
+  header.top{border-bottom:3px solid var(--brand); padding-bottom:20px; margin-bottom:8px;}
+  .eyebrow{font-size:12px; letter-spacing:.14em; color:var(--brand); font-weight:700; text-transform:uppercase;}
+  h1{font-size:28px; margin:8px 0 10px; letter-spacing:-.01em;}
+  .sub{color:var(--ink3); font-size:13.5px;}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .chip{background:var(--bg3); color:var(--ink2); border:1px solid var(--line);
+        border-radius:4px; padding:3px 10px; font-size:12.5px;}
+  h2{font-size:21px; margin:44px 0 6px; padding-top:22px; border-top:1px solid var(--line);}
+  h2:first-of-type{border-top:none}
+  h2 .num{color:var(--brand); font-weight:800; margin-right:8px;}
+  h3{font-size:17px; margin:30px 0 8px; color:var(--ink);}
+  h4{font-size:15px; margin:22px 0 6px; color:var(--ink2);}
+  p{margin:8px 0; color:var(--ink2);}
+  ul,ol{margin:8px 0; padding-left:22px; color:var(--ink2);}
+  li{margin:5px 0;}
+  strong{color:var(--ink);}
+  code{background:var(--bg3); border:1px solid var(--line); border-radius:3px;
+       padding:1px 5px; font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+       font-size:12.8px; color:#1e3a8a; white-space:nowrap;}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.6px;}
+  th{background:var(--bg3); text-align:left; padding:9px 11px; border:1px solid var(--line);
+     font-weight:700; color:var(--ink); font-size:13px;}
+  td{padding:9px 11px; border:1px solid var(--line); vertical-align:top; color:var(--ink2);}
+  tbody tr:nth-child(even){background:#fbfcfe;}
+  td.addr{font-family:Consolas,monospace; font-size:12.6px; color:#1e3a8a; white-space:nowrap;}
+  .box{border:1px solid var(--line); border-left:4px solid var(--brand); background:var(--brand-bg);
+       padding:12px 16px; margin:16px 0; border-radius:0 5px 5px 0;}
+  .box.warn{border-left-color:var(--warn); background:var(--warn-bg); border-color:var(--warn-line);}
+  .box.bad{border-left-color:var(--bad); background:var(--bad-bg); border-color:var(--bad-line);}
+  .box.ok{border-left-color:var(--ok); background:var(--ok-bg); border-color:var(--ok-line);}
+  .box .t{font-weight:700; color:var(--ink); margin-bottom:5px; font-size:14px;}
+  .box p{margin:5px 0; font-size:13.8px;}
+  .tag{display:inline-block; font-size:11.5px; padding:1px 7px; border-radius:3px;
+       font-weight:700; vertical-align:middle; white-space:nowrap;}
+  .t-doc{background:var(--ok-bg); color:var(--ok); border:1px solid var(--ok-line);}
+  .t-ref{background:var(--purple-bg); color:var(--purple); border:1px solid #ddd0f5;}
+  .t-exp{background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn-line);}
+  .src{font-size:12.2px; color:var(--ink3); margin:6px 0 20px; font-style:normal;}
+  .src::before{content:"引用源："; font-weight:700; color:var(--ink3);}
+  .lead{font-size:14.5px; color:var(--ink2); background:var(--bg2); border:1px solid var(--line);
+        padding:14px 18px; border-radius:6px; margin:16px 0;}
+  .toc{background:var(--bg2); border:1px solid var(--line); border-radius:6px; padding:16px 20px; margin:20px 0 8px;}
+  .toc ol{margin:4px 0; columns:2; column-gap:32px;}
+  .toc a{color:var(--brand); text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .kv{display:grid; grid-template-columns:150px 1fr; gap:6px 14px; font-size:13.6px; margin:10px 0;}
+  .kv dt{color:var(--ink3);}
+  .kv dd{margin:0; color:var(--ink2);}
+  .card{border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin:12px 0; background:var(--bg);}
+  .card h4{margin-top:0;}
+  .flow{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0;}
+  .step{flex:1 1 190px; border:1px solid var(--line); border-top:3px solid var(--brand);
+        background:var(--bg); border-radius:0 0 5px 5px; padding:12px 14px;}
+  .step .n{font-size:11.5px; color:var(--brand); font-weight:700; letter-spacing:.08em;}
+  .step .h{font-weight:700; margin:3px 0 5px; font-size:14.5px;}
+  .step .b{font-size:13px; color:var(--ink2);}
+  svg{display:block; margin:18px auto; max-width:100%;}
+  .nowrap{white-space:nowrap;}
+  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line);
+         font-size:12.5px; color:var(--ink3);}
+  @media print{ body{background:#fff} .wrap{box-shadow:none; max-width:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">大寰 · 新人 FAE 培训资料</div>
+  <h1>SAC-NP2 伺服调参手册：PID 三环 + 速度前馈滤波</h1>
+  <div class="sub">每个参数是干什么的、现场出什么毛病先动哪个 —— 面向第一次接触伺服整定的新人</div>
+  <div class="meta">
+    <span class="chip">适用：SAC-NP2 双轴 EtherCAT 驱动器 + 伺服电机</span>
+    <span class="chip">地址基准：轴1 = 0x2000 段，轴2 = 0x2800 段</span>
+    <span class="chip">编制：2026-10-08</span>
+    <span class="chip">状态：待复核（见第 8 章）</span>
+  </div>
+</header>
+
+<div class="box warn">
+  <div class="t">先说清楚这份资料的边界</div>
+  <p>本手册里每个参数<strong>「是干什么的、调大调小会怎样」</strong>来自伺服控制的通用原理 + 大寰官方文档的因果描述；而<strong>「具体单位、默认值、推荐数值范围」</strong>在现有资料里<strong>没有给出，本手册一律不敢编</strong>，凡涉及数值的地方都标了「不能确定」，现场以 Servo Studio 调试软件界面实际显示为准。</p>
+  <p style="margin-bottom:0">引用源在每张表下面单独标注，方便你追溯。</p>
+</div>
+
+<div class="toc">
+  <strong style="font-size:14px">目录</strong>
+  <ol>
+    <li><a href="#c1">开调之前：三条铁律</a></li>
+    <li><a href="#c2">地址编号的坑（必读）</a></li>
+    <li><a href="#c3">三环串级 + 前馈：先看懂这张图</a></li>
+    <li><a href="#c4">电流环参数</a></li>
+    <li><a href="#c5">速度环参数</a></li>
+    <li><a href="#c6">位置环参数</a></li>
+    <li><a href="#c7">速度前馈滤波（重点）</a></li>
+    <li><a href="#c8">转矩前馈 / 摩擦补偿 / 反馈滤波</a></li>
+    <li><a href="#c9">增益切换、陷波抑振、刚性表</a></li>
+    <li><a href="#c10">现场异常 → 改哪个参数</a></li>
+    <li><a href="#c11">标准调参流程</a></li>
+    <li><a href="#c12">报警码与增益的关联</a></li>
+    <li><a href="#c13">不能确定 / 待确认清单</a></li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="c1"><span class="num">01</span>开调之前：三条铁律</h2>
+
+<div class="box bad">
+  <div class="t">铁律一：改增益必须断使能</div>
+  <p style="margin-bottom:0">官方文档原话：<strong>「修改增益参数必须在电机断使能状态下进行，否则不生效。」</strong>新人最常见的翻车就是软件里改了半天没反应，其实是没断使能。</p>
+</div>
+<div class="box bad">
+  <div class="t">铁律二：退出刚性表（自调整）才能手动调 PID</div>
+  <p style="margin-bottom:0">寻相成功、电机能跑起来之后，把自动整定模式 <code>0x2009.Sub.01</code> 写 <strong>0</strong> 关掉。这个模式开着的时候，驱动会自己改增益，你手动写进去的值会被覆盖。</p>
+</div>
+<div class="box bad">
+  <div class="t">铁律三：动 PID 之前，先排除机械和接线</div>
+  <p style="margin-bottom:0">抖、响、过冲，一半以上不是参数问题，是机械卡滞、UVW 相序错、编码器线松、负载超额定。<strong>先断使能手推/手转一遍轴，确认机械顺畅，再来谈调参。</strong>否则调参只会掩盖真问题。</p>
+</div>
+
+<div class="src">《大寰电机调试SOP V1.1》第六章「增益配置」；《SAC-N2 电机整定参考手册》第五章整定顺序。前两条为文档原文要求，第三条为现场经验总结。</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="c2"><span class="num">02</span>地址编号的坑（必读，否则查错参数）</h2>
+
+<p>同一套参数，两个文档里的子索引编号差 1。原因是<strong>对象字典的 Sub.00 是「条目数量」占位</strong>，有的文档把它算进去、有的不算。</p>
+
+<table>
+  <thead><tr><th style="width:20%">口径</th><th style="width:26%">例子</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>1-based</strong><br>（对象字典 xlsx）</td>
+      <td class="addr">2009.01 = 自动整定模式<br>2009.02 = 刚性等级选择</td>
+      <td>Sub.00 = Number of Entries（条目数），<strong>真正的参数从 01 开始</strong>。本手册正文全部采用这个口径。</td>
+    </tr>
+    <tr>
+      <td><strong>0-based</strong><br>（调试手册 md）</td>
+      <td class="addr">0x2009.Sub.0 = 自调整模式<br>0x2009.Sub.1 = 刚性等级</td>
+      <td>不含条目数，<strong>从 0 开始数</strong>。换算公式：<span class="nowrap"><strong>字典 Sub = 手册 Sub + 1</strong></span>。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box ok">
+  <div class="t">已验证一致的例子（说明换算公式是对的）</div>
+  <p style="margin-bottom:4px">手册 <code>2009.Sub.0</code> 自调整模式 → 字典 <code>2009.01</code> Auto-Tuning Mode ✔</p>
+  <p style="margin-bottom:4px">手册 <code>2009.Sub.1</code> 刚性等级 → 字典 <code>2009.02</code> Rigidty Level Selection ✔</p>
+  <p style="margin-bottom:0">手册 <code>2001.Sub.10 / Sub.11</code> DQ 轴电感 → 字典 <code>2001.11 / 2001.12</code> Motor D/Q Inductance ✔</p>
+</div>
+
+<div class="box warn">
+  <div class="t">⚠ 但有一处对不上，现场务必核对</div>
+  <p>调试手册写「电流环增益 <code>0x2000.Sub.13</code>」，按公式换算成字典应是 <code>2000.14</code>，但字典里 <code>2000.14</code> 是<strong>位置环调制频率</strong>，不是增益。字典里叫「电流环增益」的有两个：<code>2000.09</code> Phase Current Gain 和 <code>2000.15</code> Acr Gain。</p>
+  <p style="margin-bottom:0"><strong>结论：这一处编号在不同版本间存在冲突，本手册不能确定哪个对。</strong>调电流环时请以 Servo Studio 界面上标注的参数名为准，不要只看地址数字。</p>
+</div>
+
+<div class="box">
+  <div class="t">双轴地址偏移</div>
+  <p style="margin-bottom:0">SAC-NP2 是双轴。<strong>轴 1 从 0x2000 起，轴 2 从 0x2800 起，偏移 +0x800</strong>。比如轴 1 的速度前馈增益是 <code>0x2008.15</code>，轴 2 就是 <code>0x2808.15</code>，子索引完全相同。调轴 2 时别写错索引段。</p>
+</div>
+
+<div class="src">《SAC_2Axis_V1.7.2 对象字典》xlsx，轴1 / 轴2 / 预设PDO 三张表全文交叉核对；《SAC-N2 电机整定参考手册_20260818.md》。地址偏移结论由两表逐行比对得出。</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="c3"><span class="num">03</span>三环串级 + 前馈：先看懂这张图</h2>
+
+<p>伺服是三层串级：位置环的输出当成速度环的指令，速度环的输出当成电流（转矩）环的指令。前馈是「抄近道」——不等误差出现就先把该给的力给出去。</p>
+
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3d4657"/>
+    </marker>
+    <marker id="arb" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <!-- 位置指令 -->
+  <rect x="14" y="26" width="86" height="34" rx="4" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="57" y="48" text-anchor="middle" font-size="12.5" fill="#1a1f2b">位置指令</text>
+
+  <!-- 求和点1 -->
+  <circle cx="132" cy="43" r="9" fill="#fff" stroke="#3d4657" stroke-width="1.3"/>
+  <text x="132" y="47" text-anchor="middle" font-size="13" fill="#3d4657">−</text>
+  <line x1="100" y1="43" x2="122" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 位置环 -->
+  <rect x="158" y="22" width="112" height="42" rx="4" fill="#f1ebfc" stroke="#6d28d9" stroke-width="1.3"/>
+  <text x="214" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">位置环 P</text>
+  <text x="214" y="55" text-anchor="middle" font-size="10.5" fill="#6d28d9">0x2008.03</text>
+  <line x1="141" y1="43" x2="156" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 求和点2 -->
+  <circle cx="300" cy="43" r="9" fill="#fff" stroke="#3d4657" stroke-width="1.3"/>
+  <text x="300" y="47" text-anchor="middle" font-size="13" fill="#3d4657">−</text>
+  <line x1="270" y1="43" x2="290" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 速度环 -->
+  <rect x="326" y="22" width="112" height="42" rx="4" fill="#e9f6ee" stroke="#15803d" stroke-width="1.3"/>
+  <text x="382" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">速度环 P / I</text>
+  <text x="382" y="55" text-anchor="middle" font-size="10.5" fill="#15803d">0x2008.01 / .02</text>
+  <line x1="309" y1="43" x2="324" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 求和点3 -->
+  <circle cx="468" cy="43" r="9" fill="#fff" stroke="#3d4657" stroke-width="1.3"/>
+  <text x="468" y="47" text-anchor="middle" font-size="13" fill="#3d4657">−</text>
+  <line x1="438" y1="43" x2="458" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 电流环 -->
+  <rect x="494" y="22" width="106" height="42" rx="4" fill="#fef6e7" stroke="#b45309" stroke-width="1.3"/>
+  <text x="547" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">电流环 P / I</text>
+  <text x="547" y="55" text-anchor="middle" font-size="10.5" fill="#b45309">0x2000.15 / .16</text>
+  <line x1="477" y1="43" x2="492" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 电机 -->
+  <rect x="612" y="22" width="60" height="42" rx="4" fill="#eef3fa" stroke="#3d4657" stroke-width="1.3"/>
+  <text x="642" y="48" text-anchor="middle" font-size="12" fill="#1a1f2b">电机</text>
+  <line x1="600" y1="43" x2="610" y2="43" stroke="#3d4657" stroke-width="1.3" marker-end="url(#ar)"/>
+
+  <!-- 反馈回路 -->
+  <path d="M642,64 L642,108 L57,108 L57,64" fill="none" stroke="#3d4657" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#ar)"/>
+  <text x="350" y="124" text-anchor="middle" font-size="11.5" fill="#6b7688">编码器反馈（位置 / 速度 / 电流，逐层往回减）</text>
+
+  <!-- 前馈支路 -->
+  <text x="57" y="163" text-anchor="middle" font-size="12" fill="#1d4ed8">速度前馈</text>
+  <text x="57" y="178" text-anchor="middle" font-size="10.5" fill="#1d4ed8">0x2008.15</text>
+  <path d="M14,170 L14,200 L290,200 L290,52" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arb)"/>
+  <text x="150" y="216" text-anchor="middle" font-size="11" fill="#1d4ed8">直接叠加到速度指令，绕过位置环等待</text>
+
+  <text x="57" y="243" text-anchor="middle" font-size="12" fill="#b45309">转矩前馈</text>
+  <text x="57" y="258" text-anchor="middle" font-size="10.5" fill="#b45309">0x2008.17</text>
+  <path d="M14,250 L14,278 L458,278 L458,52" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arb)"/>
+  <text x="240" y="293" text-anchor="middle" font-size="11" fill="#b45309">直接叠加到电流指令，绕过位置环 + 速度环</text>
+</svg>
+
+<div class="box">
+  <div class="t">一句话理解前馈</div>
+  <p>PID 是「看到跑偏了才去追」，必然滞后；前馈是「我知道你要加速，提前把力给上」。<strong>没有前馈时，位置环只能靠误差驱动，走一段匀速就产生一段固定的跟随误差；加了速度前馈，这段误差可以被压到接近 0。</strong>代价是：前馈给猛了会冲过头，而且前馈信号里的毛刺会直接怼到电流上，所以必须配滤波。</p>
+</div>
+
+<div class="src">控制框图为通用伺服串级结构；各环对象地址来自《SAC_2Axis_V1.7.2 对象字典》轴1 表；电流环增益地址 0x2000.15 存在版本冲突（见第 2 章）。</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="c4"><span class="num">04</span>电流环参数（最内环，最先调）</h2>
+
+<p>电流环管的是「实际电流能不能跟住指令电流」。它调不好，外面两环怎么调都是白搭——这也是官方文档把电流环放在第一步的原因。</p>
+
+<table>
+  <thead>
+    <tr><th style="width:15%">地址</th><th style="width:16%">参数名</th><th style="width:34%">干什么用</th><th style="width:35%">调大 / 调小会怎样</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="addr">0x2000.15</td>
+      <td><strong>Acr Gain</strong><br>电流环增益（P）</td>
+      <td>决定电流跟踪指令的快慢。增益越高，实际电流越紧贴给定电流。</td>
+      <td><strong>调大</strong>：电流响应快，能压住高频抖动。<br><strong>过大</strong>：上使能后出现<strong>电流噪声（滋滋啸叫）</strong>。<br><strong>调小</strong>：电流跟不上，出力发虚。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2000.16</td>
+      <td><strong>Acr Ti</strong><br>电流环积分时间常数（I）</td>
+      <td>消除电流的稳态偏差。注意是<strong>时间常数</strong>，数值越小 = 积分作用越强。</td>
+      <td><strong>调小（积分变强）</strong>：稳態更准，但容易低频抖动。<br><strong>调大（积分变弱）</strong>：电流有静差。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2000.09</td>
+      <td>Phase Current Gain<br>相电流增益</td>
+      <td>电流采样的标定增益。属于校正类，不是日常调参项。</td>
+      <td><span class="tag t-exp">作用不能确定</span>对象字典未给说明。猜测与电流采样标定有关，<strong>不要随便动</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2001.11<br>0x2001.12</td>
+      <td>Motor D / Q Inductance<br>电机 D 轴 / Q 轴电感</td>
+      <td>电流环的模型参数。官方说法：D 轴和 Q 轴设成一样即可。</td>
+      <td><strong>官方实战案例</strong>：上使能噪声大 → 把 DQ 电感从 <strong>0.53 调到 0.12</strong>，噪声消失。另一个案例电感设 0.05 → 电流根本跟不上，需往大调。<br>即：<strong>噪声大就减电感，电流跟不上就加电感</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2000.12<br>.13 / .14</td>
+      <td>Acr / Asr / Apr<br>电流 / 速度 / 位置环调制频率</td>
+      <td>各环的运算分频（执行周期）。速度环和位置环默认值都是 <code>0x2000</code>。</td>
+      <td><span class="tag t-exp">数值含义不能确定</span>手册未解释分频系数的换算方式。<strong>建议保持默认，不要动。</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box ok">
+  <div class="t">电流环的调试目标（官方原话）</div>
+  <p style="margin-bottom:0">「上使能后<strong>没有电流噪声</strong>。」操作路径：上使能 → 听有没有滋滋声 → 有噪声就减 DQ 轴电感 → 减电感还不行再调小电流环增益 → 直到噪声消失。</p>
+</div>
+
+<div class="src">《SAC-N2 电机整定参考手册_20260818.md》第五章「调节电流环」及第六章案例 1（LCE-5ML，电感 0.53→0.12）、案例 3（RCE-5ML-05-065，电感 0.05 电流跟不上）；地址与默认值取自《SAC_2Axis_V1.7.2 对象字典》。「调大/调小会怎样」中带下划线部分为文档原文，其余为通用伺服原理推断。</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="c5"><span class="num">05</span>速度环参数</h2>
+
+<p>速度环决定「刚性」——也就是电机顶住负载不变形的能力。<strong>现场大部分抖动、异响，根源都在速度环。</strong></p>
+
+<table>
+  <thead>
+    <tr><th style="width:15%">地址</th><th style="width:16%">参数名</th><th style="width:34%">干什么用</th><th style="width:35%">调大 / 调小会怎样</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="addr">0x2008.01</td>
+      <td><strong>First Velocity Proportional</strong><br>第一速度环比例（P）</td>
+      <td>速度环的主力增益。P 越大，电机「越硬」，负载一来速度掉得越少。</td>
+      <td><strong>调大</strong>：刚性变强，抗负载扰动好，到位更准。<br><strong>过大</strong>：<strong>高频抖动、啸叫</strong>，严重时报 0x02 硬件过流。<br><strong>调小</strong>：软，负载一压速度就掉，走不到位。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.02</td>
+      <td><strong>First Velocity Integral</strong><br>第一速度环积分（I）</td>
+      <td>消除速度静差。电机到位后那一点点慢慢晃，多半和它有关。</td>
+      <td><strong>调大</strong>：静差消除快，能压住<strong>到位后的低频小幅抖动</strong>。<br><strong>过大</strong>：系统振荡、超调，表现为到位角度和设定对不上。<br><strong>过小</strong>：到位后几秒一次的细微低频晃动。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.13</td>
+      <td><strong>Load Inertia Ratio</strong><br>负载惯量比</td>
+      <td>告诉驱动器「电机拖了多重的负载」（负载惯量 ÷ 电机转子惯量）。速度环增益要按它来定标度。</td>
+      <td><strong>设准了</strong>：增益才有意义。<strong>设小了</strong>（实际负载更重）：增益相对过高 → 抖。<strong>设大了</strong>：增益相对不足 → 软、响应慢。<br><strong>现场经验</strong>：负载变重后抖动，可以<strong>降刚性等级或增大负载惯量比</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.22</td>
+      <td>PI-IP Coefficient<br>PI-IP 控制系数</td>
+      <td>PI 控制与 IP 控制的切换/混合系数。IP 控制抗扰动更好、超调更小。</td>
+      <td><span class="tag t-exp">行为不能确定</span>官方资料无说明，<strong>建议保持默认</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.20<br>0x2008.21</td>
+      <td>Speed Feedback Filter Setting<br>速度反馈关断频率</td>
+      <td>对速度反馈信号做低通滤波，滤掉编码器噪声带来的高频毛刺。</td>
+      <td><strong>滤波加强（关断频率调低）</strong>：速度信号干净、抖动小，但<strong>相位滞后变大</strong>，增益上不去、响应变慢。<br><strong>滤波减弱</strong>：响应快，但噪声被放大成抖动。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <div class="t">速度环的调试顺序（官方原话）</div>
+  <p style="margin-bottom:0">「先调<strong>速度环增益</strong>；微调增益无效时，再调<strong>积分时间常数</strong>。」—— 别一上来就动积分，大部分问题靠 P 就能解决。</p>
+</div>
+
+<div class="src">《大寰电机调试SOP V1.1》第六章「增益配置」（原文：速度环先调增益，微调无效再调积分时间常数）；各环因果表来自《RGD夹爪PID调参文档_20261008》5.2 节（<span class="tag t-ref">跨产品线参考</span>，电爪产品，但三环因果原理相通）；负载惯量比经验来自 wiki《topic-华东工单-音圈直驱》工单 627392。</div>
+
+<!-- ============ 6 ============ -->
+<h2 id="c6"><span class="num">06</span>位置环参数</h2>
+
+<p>位置环是最外环，管「走得准不准、快不快」。它输出速度指令，所以位置环调猛了，会通过速度环放大成抖动。</p>
+
+<table>
+  <thead>
+    <tr><th style="width:15%">地址</th><th style="width:16%">参数名</th><th style="width:34%">干什么用</th><th style="width:35%">调大 / 调小会怎样</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="addr">0x2008.03</td>
+      <td><strong>First Position Proportional</strong><br>第一位置环比例（P）</td>
+      <td>位置误差 → 速度指令的放大倍数。决定到位快慢。</td>
+      <td><strong>调大</strong>：到位时间缩短，跟随误差减小。<br><strong>过大</strong>：<strong>过冲（冲过目标再弹回）</strong>，继而诱发高频抖动。<br><strong>调小</strong>：到位慢、走不到设定位置。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.19</td>
+      <td>Friction<br>摩擦</td>
+      <td>摩擦补偿的基准量。</td>
+      <td rowspan="2"><strong>摩擦补偿干什么</strong>：电机启动和换向时静摩擦会让它「粘一下再动」，表现为<strong>圆弧插补的象限凸起、低速爬行</strong>。补偿上去可以消掉。<br><strong>补过头</strong>：反而产生极限环振荡（到位后来回微动）。<br><span class="tag t-exp">数值不能确定</span></td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.18</td>
+      <td>Friction Gain<br>摩擦增益</td>
+      <td>摩擦补偿的强度。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="src">位置环因果来自《RGD夹爪PID调参文档_20261008》5.2 节（<span class="tag t-ref">跨产品线参考</span>）与 wiki《faq-电缸》工单 28196（原文：位置环 P 过大→过冲/低频抖动，默认增量 10 左右）；摩擦补偿作用为通用伺服原理，大寰资料未说明。</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="c7"><span class="num">07</span>速度前馈滤波（本次重点）</h2>
+
+<p>速度前馈是<strong>位置控制模式下减小跟随误差最有效的手段</strong>。它在 0x2008 段占两个参数：<strong>增益</strong>决定「给多少」，<strong>滤波时间</strong>决定「给得多平滑」。</p>
+
+<table>
+  <thead>
+    <tr><th style="width:15%">地址</th><th style="width:18%">参数名</th><th style="width:33%">干什么用</th><th style="width:34%">调大 / 调小会怎样</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="addr">0x2008.15</td>
+      <td><strong>Speed Feed Forward Gain</strong><br>速度前馈增益</td>
+      <td>把位置指令的微分（即指令速度）按这个比例<strong>直接叠加到速度环给定</strong>，不等位置误差产生。</td>
+      <td><strong>调大</strong>：跟随误差显著减小，轨迹精度变好，高速段尤其明显。<br><strong>调到 100%（满前馈）</strong>：理论上匀速段跟随误差趋于 0，但<strong>对指令的突变极其敏感，容易过冲</strong>。<br><strong>调小</strong>：跟随误差大，位置滞后于指令。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.14</td>
+      <td><strong>Speed Feed Forward Filter Time</strong><br>速度前馈滤波时间</td>
+      <td>对前馈通道做一阶低通，把指令里的台阶和毛刺磨圆了再送出去。</td>
+      <td><strong>调大（滤波重）</strong>：前馈变平滑，<strong>过冲被压住</strong>，但前馈滞后 → 加速段跟随误差变大，等于削弱了前馈效果。<br><strong>调小（滤波轻）</strong>：前馈响应快、精度高，但指令一突变就<strong>过冲、抖动</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2005.02</td>
+      <td>Speed Feed Forward Source<br>速度前馈来源</td>
+      <td>选择前馈信号从哪里取（内部指令微分 / 外部 60B1 速度前馈等）。</td>
+      <td><span class="tag t-exp">枚举值含义不能确定</span>对象字典未列取值说明。<strong>保持默认</strong>，除非走 EtherCAT 外部前馈。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x60B1</td>
+      <td>Velocity Offset<br>速度前馈（CIA402 标准对象）</td>
+      <td>EtherCAT 主站通过 PDO 下发的外部速度前馈量，单位 Pulse/s。</td>
+      <td>上位机（PLC / 控制卡）自己做轨迹规划、想把前馈算好再下发给驱动器时用。<strong>和 0x2005.02 的来源选择配套使用。</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box warn">
+  <div class="t">速度和滤波怎么配对 —— 现场实操思路</div>
+  <p><strong>先加增益，后加滤波。</strong>把 0x2008.15 从 0 慢慢往上加，一边跑一边看跟随误差（对象 <code>0x200E.10</code> 位置跟踪误差）和到位波形：</p>
+  <ul style="margin-bottom:6px">
+    <li>加到某个值开始<strong>过冲</strong>了 → 不要再往上加增益，<strong>改去加大 0x2008.14 滤波时间</strong>，把前馈磨平；</li>
+    <li>加大滤波后过冲消了，但<strong>加速段误差又变大</strong> → 说明滤波过头了，往回收一点；</li>
+    <li>两个参数是一对平衡：<strong>要精度就得少滤波，要平稳就得多滤波</strong>，不存在两头都占的配置。</li>
+  </ul>
+  <p style="margin-bottom:0"><span class="tag t-exp">注意</span>上述「先增益后滤波」是通用伺服调参套路，<strong>大寰官方文档未给出 0x2008.14/15 的调参指引</strong>，请结合现场实际验证。</p>
+</div>
+
+<div class="box">
+  <div class="t">什么时候才需要动速度前馈？</div>
+  <ul style="margin-bottom:0">
+    <li><strong>走轮廓 / 插补</strong>（多轴联动走轨迹）→ 跟随误差会直接变成轨迹形状误差，必须加前馈；</li>
+    <li><strong>点位运动但节拍要求高</strong>，位置环 P 已经加到快抖了还不够快 → 用前馈换速度，比硬顶 P 更安全；</li>
+    <li><strong>单纯的单轴点位、对精度没要求</strong> → 前馈可以不开，省事。</li>
+  </ul>
+</div>
+
+<div class="src">参数地址与名称来自《SAC_2Axis_V1.7.2 对象字典》轴1 表（0x2008.14 = Speed Feed Forward Filter Time，0x2008.15 = Speed Feed Forward Gain，0x2005.02 = Speed Feed Forward Source，0x60B1 = Velocity Offset）；<strong>大寰现有资料中未包含这两个参数的调参说明、默认值、单位与推荐范围</strong>，本章的「调大调小会怎样」基于通用伺服前馈控制原理，属工程推断，非官方文档内容。</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="c8"><span class="num">08</span>转矩前馈 / 摩擦补偿 / 反馈滤波</h2>
+
+<table>
+  <thead>
+    <tr><th style="width:15%">地址</th><th style="width:18%">参数名</th><th style="width:33%">干什么用</th><th style="width:34%">调大 / 调小会怎样</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="addr">0x2008.17</td>
+      <td><strong>Torque Feed Forward Gain</strong><br>转矩前馈增益</td>
+      <td>把指令加速度换算成转矩，<strong>直接叠加到电流环给定</strong>，绕过位置环和速度环两级等待。</td>
+      <td><strong>调大</strong>：加减速段的响应大幅提升，特别适合<strong>大惯量负载频繁启停</strong>。<br><strong>过大</strong>：加减速瞬间过冲、电流尖峰，容易触发过流。<br>比速度前馈更激进，一般<strong>在速度前馈调好之后才考虑</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2008.16</td>
+      <td><strong>Torque Feed Forward Filter Time</strong><br>转矩前馈滤波时间</td>
+      <td>转矩前馈通道的低通滤波。</td>
+      <td>同速度前馈滤波：<strong>调大更平稳但响应慢，调小更快但易冲</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2006.04</td>
+      <td>Torque Feed Forward Source<br>转矩前馈来源</td>
+      <td>选择转矩前馈信号来源。</td>
+      <td><span class="tag t-exp">枚举值不能确定</span>保持默认。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2007.01<br>0x2007.02</td>
+      <td>Torque Reference Filter Time<br>第一 / 第二转矩给定滤波时间</td>
+      <td>对最终转矩指令做低通滤波。两组可分别配置。</td>
+      <td><strong>调大</strong>：电流指令变平滑，<strong>能压住啸叫和高频抖动</strong>，代价是转矩响应变慢、刚性下降。<br>现场遇到「增益不敢往上加，一加就响」时，可以试着<strong>加一点转矩滤波换增益空间</strong>。</td>
+    </tr>
+    <tr>
+      <td class="addr">0x2009.21<br>0x2009.22</td>
+      <td>Load Disturbance Compensation<br>转矩扰动补偿增益 / 滤波时间</td>
+      <td>观测外部负载扰动并主动补偿，提升抗扰能力。</td>
+      <td><strong>增益调大</strong>：抗负载扰动变强，但<strong>容易和机械共振耦合引发振荡</strong>，需配合滤波时间一起调。<br><span class="tag t-exp">数值不能确定</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="src">地址与名称来自《SAC_2Axis_V1.7.2 对象字典》轴1 表（0x2008.16/17、0x2006.04、0x2007.01/02、0x2009.21/22）；作用与副作用为通用伺服原理推断，大寰文档未说明。</div>
+
+<!-- ============ 9 ============ -->
+<h2 id="c9"><span class="num">09</span>增益切换、陷波抑振、刚性表</h2>
+
+<h3>9.1 刚性表：新人的起手式</h3>
+<p>不想手动一环一环抠，就用刚性表。<strong>它是一套预设增益组合，选个等级即可起步。</strong></p>
+<div class="kv">
+  <dt>启动标准刚性表</dt><dd><code>0x2009.01</code>（Auto-Tuning Mode）写 <strong>1</strong></dd>
+  <dt>选刚性等级</dt><dd><code>0x2009.02</code>（Rigidty Level Selection）</dd>
+  <dt>调完要退出</dt><dd><code>0x2009.01</code> 写 <strong>0</strong>，否则手动改的 PID 会被覆盖</dd>
+</div>
+<div class="box warn">
+  <div class="t">官方提醒（原文）</div>
+  <p style="margin-bottom:0">「刚性等级越高，增益越强，响应越快，<strong>但过强的刚性会引起振动</strong>。」所以刚性不是越高越好，够用即可。现场案例里电缸用等级 20 起步。</p>
+</div>
+
+<h3>9.2 增益切换（第一组 / 第二组）</h3>
+<p>驱动器准备了两套增益（0x2008.01-03 是第一套，0x2008.04-06 是第二套），可以按条件自动切换。典型用法：<strong>运动时用高增益保证响应，到位静止后切到低增益避免抖动</strong>。</p>
+<table>
+  <thead><tr><th style="width:18%">地址</th><th style="width:26%">参数名</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td class="addr">0x2008.07</td><td>Gain Switch Configuration</td><td>增益切换功能的总开关 / 模式选择</td></tr>
+    <tr><td class="addr">0x2008.08</td><td>Velocity Gain Switch Condition</td><td>按什么条件触发切换（速度 / 位置误差 / 外部 DI 等）</td></tr>
+    <tr><td class="addr">0x2008.09<br>0x2008.12</td><td>Gain Switch Delay Time</td><td>切换的延时，防止频繁来回切</td></tr>
+    <tr><td class="addr">0x2008.10</td><td>Velocity Gain Switch Level</td><td>切换的速度阈值</td></tr>
+    <tr><td class="addr">0x2008.11</td><td>Velocity Gain Switch Hysteresis</td><td>切换的滞环（回差），避免在阈值附近反复横跳</td></tr>
+  </tbody>
+</table>
+<p class="src">地址与名称来自对象字典；各参数的具体取值与切换逻辑<strong>官方未说明，不能确定</strong>。</p>
+
+<h3>9.3 陷波滤波器（治共振的专用工具）</h3>
+<p>如果抖动是<strong>某个固定频率的机械共振</strong>（比如长悬臂、皮带、薄壁支架），加增益只会更糟，降增益又牺牲性能。这时应该用陷波器——<strong>只把那个频率点的增益挖掉，其他频率不受影响。</strong>驱动器给了 4 组。</p>
+<table>
+  <thead><tr><th style="width:12%">组</th><th style="width:26%">频率</th><th style="width:26%">宽度</th><th>深度</th></tr></thead>
+  <tbody>
+    <tr><td><strong>第一组</strong></td><td class="addr">0x2009.09</td><td class="addr">0x2009.10</td><td class="addr">0x2009.11</td></tr>
+    <tr><td><strong>第二组</strong></td><td class="addr">0x2009.12</td><td class="addr">0x2009.13</td><td class="addr">0x2009.14</td></tr>
+    <tr><td><strong>第三组</strong></td><td class="addr">0x2009.15</td><td class="addr">0x2009.16</td><td class="addr">0x2009.17</td></tr>
+    <tr><td><strong>第四组</strong></td><td class="addr">0x2009.18</td><td class="addr">0x2009.19</td><td class="addr">0x2009.20</td></tr>
+  </tbody>
+</table>
+<div class="kv">
+  <dt>频率（Frequency）</dt><dd>对准共振点。这是最关键的一个，<strong>设错了等于白设</strong>。</dd>
+  <dt>宽度（Width）</dt><dd>挖多宽。窄了只对单一频率有效，宽了会连带削弱附近的响应。</dd>
+  <dt>深度（Depth）</dt><dd>挖多深。越深压制越强，但相位滞后也越大。</dd>
+  <dt>自动陷波</dt><dd><code>0x2009.03</code> Adaptive Notch Mode Selection —— 让驱动器自己找共振点。</dd>
+  <dt>低频振动抑制</dt><dd><code>0x2009.23</code> 模式 / <code>0x2009.25</code> 频率 / <code>0x2009.24</code> 振动阈值 / <code>0x2009.27</code> 机械共振阈值</dd>
+</div>
+<div class="box warn">
+  <div class="t">频率单位不能确定</div>
+  <p style="margin-bottom:0">对象字典的 Unit 列全部为空，<strong>陷波频率、宽度、深度的单位和取值范围本手册无法确认</strong>（是 Hz？还是归一化值？）。现场请以 Servo Studio 界面显示为准，或配合软件的 FFT / 频率分析功能读取共振点。</p>
+</div>
+
+<div class="src">参数地址与名称来自《SAC_2Axis_V1.7.2 对象字典》；刚性表操作流程与「等级越高越易振动」原文来自《SAC-N2 电机整定参考手册_20260818.md》第三章、第五章；等级 20 的案例来自同文档案例 1（LCE-5ML 电缸）。陷波器三要素（频率/宽度/深度）的作用为通用伺服知识。</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="c10"><span class="num">10</span>现场异常 → 优先改哪个参数</h2>
+
+<p>这是本手册最常用的一页。表格按「现场看到的怪象」排列，直接查。</p>
+
+<div class="lead">
+  <strong>标签说明：</strong>
+  <span class="tag t-doc">文档确认</span>大寰官方手册原文给出 &nbsp;
+  <span class="tag t-ref">跨线参考</span>其他产品线的 PID 调参文档（原理相通，非 NP2 原文）&nbsp;
+  <span class="tag t-exp">工程推断</span>通用伺服经验，未经大寰文档确认
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width:22%">现场现象</th><th style="width:20%">最先动的参数</th><th style="width:20%">其次考虑</th><th>判断要点 / 依据</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>上使能就滋滋响</strong>（电流噪声）</td>
+      <td class="addr">0x2001.11 / .12<br>减小 DQ 轴电感</td>
+      <td class="addr">0x2000.15<br>调小电流环增益</td>
+      <td><span class="tag t-doc">文档确认</span>官方原话：先减电感，无效再调小电流环增益。案例：电感 0.53 → 0.12 噪声消失。</td>
+    </tr>
+    <tr>
+      <td><strong>电流跟不上、出力发虚</strong></td>
+      <td class="addr">0x2001.11 / .12<br>加大 DQ 轴电感</td>
+      <td class="addr">0x2000.15<br>加大电流环增益</td>
+      <td><span class="tag t-doc">文档确认</span>案例 3（RCE-5ML-05-065）：电感 0.05 时电流跟不上，需加大。</td>
+    </tr>
+    <tr>
+      <td><strong>运行中高频抖动 / 啸叫</strong></td>
+      <td class="addr">0x2008.01<br>调小速度环 P</td>
+      <td class="addr">0x2000.15 加大电流环 P<br>0x2007.01 加转矩滤波</td>
+      <td><span class="tag t-ref">跨线参考</span>速度环 P 过大 = 高频抖动；可加大电流环 I 抑制，或减小速度环 P。<br><span class="tag t-doc">文档确认</span>0x02 硬件过流的解决办法原文含「减小增益」。</td>
+    </tr>
+    <tr>
+      <td><strong>到位后小幅低频晃动</strong>（几秒一次、幅度极小）</td>
+      <td class="addr">0x2008.02<br>加大速度环 I</td>
+      <td class="addr">0x2008.13<br>核对负载惯量比</td>
+      <td><span class="tag t-ref">跨线参考</span>原文：速度环 I 过小会导致到位后极小幅度低频抖动。<br><span class="tag t-exp">工程推断</span>但速度环 I 过大又会导致到位角度对不上，需来回试。</td>
+    </tr>
+    <tr>
+      <td><strong>到位过冲</strong>（冲过目标再弹回）</td>
+      <td class="addr">0x2008.03<br>调小位置环 P</td>
+      <td class="addr">0x2008.14<br>加大速度前馈滤波</td>
+      <td><span class="tag t-ref">跨线参考</span>位置环 P 过大 = 过冲。<br><span class="tag t-exp">工程推断</span>如果开着前馈，过冲往往是前馈给的太猛，优先加大前馈滤波时间。</td>
+    </tr>
+    <tr>
+      <td><strong>到位太慢 / 走不到位</strong></td>
+      <td class="addr">0x2008.03<br>加大位置环 P</td>
+      <td class="addr">0x2008.01 速度环 P<br>0x2008.15 速度前馈增益</td>
+      <td><span class="tag t-ref">跨线参考</span>位置环 P 偏小 = 到位时间过长。<br><span class="tag t-exp">工程推断</span>P 加到快抖了还不够快，就改用前馈，别硬顶 P。</td>
+    </tr>
+    <tr>
+      <td><strong>跟随误差大、轨迹变形</strong>（多轴插补）</td>
+      <td class="addr">0x2008.15<br>加大速度前馈增益</td>
+      <td class="addr">0x2008.14 配合前馈滤波<br>0x2008.17 转矩前馈</td>
+      <td><span class="tag t-exp">工程推断</span>前馈是压跟随误差最有效的手段。加大后若过冲，加大 0x2008.14 滤波。</td>
+    </tr>
+    <tr>
+      <td><strong>固定频率的共振异响</strong>（长悬臂 / 皮带 / 薄壁件）</td>
+      <td class="addr">0x2009.09 / .12 / .15 / .18<br>陷波频率对准共振点</td>
+      <td class="addr">0x2009.03 自适应陷波<br>0x2009.23 低频抑振</td>
+      <td><span class="tag t-exp">工程推断</span>先降刚性确认异响是否消失（判定是共振还是别的原因），再上陷波。<span class="tag t-doc">文档确认</span>驱动器规格书载明滤波器 4 个以上（低通/陷波/抑振）。</td>
+    </tr>
+    <tr>
+      <td><strong>负载变重后开始抖</strong></td>
+      <td class="addr">0x2008.13<br>加大负载惯量比</td>
+      <td class="addr">0x2009.02 降低刚性等级</td>
+      <td><span class="tag t-doc">文档确认</span>现场 FAQ 原文：换负载或超过额定负载 → 降刚性或增大负载惯量比。</td>
+    </tr>
+    <tr>
+      <td><strong>推压 / 接触工件时异响</strong></td>
+      <td>先查机械，再降刚性</td>
+      <td class="addr">0x2009.02 刚性等级</td>
+      <td><span class="tag t-doc">文档确认</span>FAQ 判断法：<strong>断使能开抱闸手动推拉，有异响 = 内部丝杆/导轨干涉，返厂；无异响 = PID 不匹配，降刚性测试。</strong></td>
+    </tr>
+    <tr>
+      <td><strong>电机振动 + 异音（0x09 过载）</strong></td>
+      <td class="addr">重新调整增益</td>
+      <td>延长加减速、降负载</td>
+      <td><span class="tag t-doc">文档确认</span>NP2 手册 0x09 原文故障原因含「增益调整不良导致发振、摆动动作」，解决办法含「重新调整增益」。</td>
+    </tr>
+    <tr>
+      <td><strong>速度超调（0x06 过速）</strong></td>
+      <td class="addr">0x200A.06 过速阈值<br>0x200A.07 滤波时间</td>
+      <td>调整控制参数</td>
+      <td><span class="tag t-doc">文档确认</span>NP2 手册 0x06 解决办法原文含「调整控制参数」。注意：先排除 UVW 相序错，那是更要命的根因。</td>
+    </tr>
+    <tr>
+      <td><strong>位置偏差过大（0x0E）</strong></td>
+      <td class="addr">0x2008.01/.03 加大增益</td>
+      <td class="addr">0x200A.09 位置误差阈值<br>0x200A.10 滤波时间</td>
+      <td><span class="tag t-doc">文档确认</span>NP2 手册 0x0E 原文原因含「驱动器增益偏小」，解决办法「正确设置增益系数」。先确认电机没被卡住。</td>
+    </tr>
+    <tr>
+      <td><strong>加减速段电流尖峰大</strong></td>
+      <td class="addr">0x2008.16<br>加大转矩前馈滤波</td>
+      <td class="addr">0x2007.01<br>加大转矩给定滤波</td>
+      <td><span class="tag t-exp">工程推断</span>转矩前馈给得太生硬会把电流直接顶上去。</td>
+    </tr>
+    <tr>
+      <td><strong>低速爬行 / 换向时粘一下</strong></td>
+      <td class="addr">0x2008.18<br>摩擦增益</td>
+      <td class="addr">0x2008.19 摩擦</td>
+      <td><span class="tag t-exp">工程推断</span>静摩擦补偿。补过头会变成到位后来回微动。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="src">带「文档确认」的行引自《SAC-NP2 EtherCAT型双轴驱动器 产品操作手册 Ver-M-1.00.12》第 5.2 节报警码表（0x02/0x06/0x09/0x0E）与《SAC-N2 电机整定参考手册》第五、六章；带「跨线参考」的行引自《RGD夹爪PID调参文档_20261008》第六节现象→对策表与 5.2 节各环作用表（电爪产品线，三环因果原理相通）；现场判断法引自 wiki《topic-华东工单-音圈直驱》工单 627392、626383 与《faq-电缸》工单 30286、28196。</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="c11"><span class="num">11</span>标准调参流程（照着走）</h2>
+
+<div class="flow">
+  <div class="step">
+    <div class="n">STEP 1</div>
+    <div class="h">参数 & 编码器</div>
+    <div class="b">配好电机参数（极对数、额定值）和编码器类型。D/Q 电感设一样。</div>
+  </div>
+  <div class="step">
+    <div class="n">STEP 2</div>
+    <div class="h">寻相</div>
+    <div class="b">运动前必须寻相，否则有飞车风险。增量编码器建议开上电自动寻相 <code>0x2001.20</code>。</div>
+  </div>
+  <div class="step">
+    <div class="n">STEP 3</div>
+    <div class="h">刚性表起步</div>
+    <div class="b"><code>0x2009.01</code> 写 1，选等级（电缸案例用 20）。跑往复运动确认能动。</div>
+  </div>
+  <div class="step">
+    <div class="n">STEP 4</div>
+    <div class="h">退出自调整</div>
+    <div class="b"><code>0x2009.01</code> 写 <strong>0</strong>。不关掉，后面手动改的 PID 全白改。</div>
+  </div>
+</div>
+<div class="flow">
+  <div class="step">
+    <div class="n">STEP 5</div>
+    <div class="h">电流环</div>
+    <div class="b">上使能听噪声。有噪声 → 减 DQ 电感 → 再不行调小电流环增益。<strong>目标：无电流噪声。</strong></div>
+  </div>
+  <div class="step">
+    <div class="n">STEP 6</div>
+    <div class="h">速度环</div>
+    <div class="b">先调速度环 P（<code>0x2008.01</code>），微调无效再动积分（<code>0x2008.02</code>）。</div>
+  </div>
+  <div class="step">
+    <div class="n">STEP 7</div>
+    <div class="h">位置环</div>
+    <div class="b">速度环定完再调位置环 P（<code>0x2008.03</code>）。同时把 <code>0x2008.13</code> 负载惯量比设准。</div>
+  </div>
+  <div class="step">
+    <div class="n">STEP 8</div>
+    <div class="h">前馈 & 滤波</div>
+    <div class="b">有轨迹精度要求再加前馈：先 <code>0x2008.15</code> 增益，过冲就加 <code>0x2008.14</code> 滤波。</div>
+  </div>
+</div>
+
+<div class="box bad">
+  <div class="t">每一步都要记得</div>
+  <p style="margin-bottom:0"><strong>断使能再改 → 改完保存 → 上使能验证。</strong>改完不保存，断电就回去了（电爪侧的经验是 <code>0x0300</code> 写 1 保存，驱动器侧请用 Servo Studio 的参数保存功能并做一次导出备份）。</p>
+</div>
+
+<div class="src">流程依据《SAC-N2 电机整定参考手册_20260818.md》第五章「整定顺序：电流环 → 速度环 → 位置环」与《大寰电机调试SOP V1.1》第六章增益配置；刚性等级 20 来自手册案例 1；保存提醒中的 <code>0x0300</code> 引自《RGD夹爪PID调参文档》（<span class="tag t-ref">电爪产品线，驱动器侧保存方式不能确定</span>）。</div>
+
+<!-- ============ 12 ============ -->
+<h2 id="c12"><span class="num">12</span>报警码与增益的关联速查</h2>
+
+<p>这几个报警码的官方解决办法里明确提到了增益，说明<strong>它可能是参数问题，不一定是硬件坏了</strong>。但顺序反过来说：<strong>报警先排除硬件和接线，最后才怀疑增益。</strong></p>
+
+<table>
+  <thead><tr><th style="width:10%">码</th><th style="width:16%">名称</th><th style="width:34%">官方列的故障原因（增益相关部分）</th><th>官方解决办法</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="addr">0x02</td><td>硬件过流</td><td>「增益设置不合理，电机振荡」</td><td><strong>减小增益</strong>；检查动力线/UVW/制动电阻；<strong>需断电重启</strong></td>
+    </tr>
+    <tr>
+      <td class="addr">0x06</td><td>过速</td><td>「电机速度超调」「过速度故障判定阈值设置过小」</td><td>查 UVW 相序；按现场需求设 <code>0x200A.05</code>；<strong>调整控制参数</strong></td>
+    </tr>
+    <tr>
+      <td class="addr">0x09</td><td>电机过载</td><td>「增益调整不良导致发振、摆动动作。电机出现振动、异音」</td><td><strong>重新调整增益</strong>；延长加减速时间、降低负载</td>
+    </tr>
+    <tr>
+      <td class="addr">0x0E</td><td>位置偏差过大</td><td>「驱动器增益偏小」「0x200A.08 设置过小」</td><td>确认电机是否被卡住；<strong>正确设置增益系数</strong>；合理设置 0x200A.08</td>
+    </tr>
+    <tr>
+      <td class="addr">0x16</td><td>参数辨识失败</td><td>辨识过程失败</td><td><strong>利用刚性表先保证电机能正常跑起来</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box warn">
+  <div class="t">注意：手册里的地址又对不上了</div>
+  <p>0x06 过速的解决办法写「设置 <code>0x200A.05</code>」，但对象字典里 <code>200A.05</code> 是<strong>速度跟踪误差过大滤波时间</strong>，而过速阈值是 <code>200A.06</code>。0x0E 写「0x200A.08」，字典里 <code>200A.08</code> 是<strong>电机飞车控制使能</strong>，位置误差阈值是 <code>200A.09</code>、滤波时间是 <code>200A.10</code>。</p>
+  <p style="margin-bottom:0"><strong>同样是 0-based / 1-based 的差 1 问题（手册 Sub − 1 = 字典 Sub）。</strong>本手册正文统一用字典口径，读手册原文时记得加 1。</p>
+</div>
+
+<div class="src">《SAC-NP2 EtherCAT型双轴驱动器 产品操作手册 Ver-M-1.00.12》第 5.2 节「显示面板错误码及处理」P49-50，原文摘录；地址差异为与《SAC_2Axis_V1.7.2 对象字典》逐行比对得出。</div>
+
+<!-- ============ 13 ============ -->
+<h2 id="c13"><span class="num">13</span>不能确定 / 待确认清单</h2>
+
+<div class="box bad">
+  <div class="t">这一章最重要，别跳过</div>
+  <p style="margin-bottom:0">下面是本手册<strong>没有资料支撑、不敢下结论</strong>的地方。新人拿着这份文档去现场，遇到这些必须问资深 FAE 或厂家，不能照着猜。</p>
+</div>
+
+<h3>13.1 全部参数的数值、单位、默认值</h3>
+<p>对象字典 xlsx 里，<strong>所有增益类参数的 Unit 列都是空的，ParameterValue（默认值）列全部填 0x0000，Min/Max 全部是 0~65535 的寄存器原始范围</strong>。也就是说：</p>
+<ul>
+  <li>速度环 P 的单位是什么？0~65535 对应什么物理范围？<strong>不能确定</strong>。</li>
+  <li>速度前馈滤波时间 0x2008.14 的单位是 ms 还是 0.01ms 还是别的？<strong>不能确定</strong>。</li>
+  <li>速度前馈增益 0x2008.15 是百分比（0~100%）还是千分比还是原始量纲？<strong>不能确定</strong>。</li>
+  <li>陷波频率 0x2009.09 等 4 组的单位（Hz？）<strong>不能确定</strong>。</li>
+  <li>负载惯量比 0x2008.13 的标度（×0.1？×1？）<strong>不能确定</strong>。</li>
+</ul>
+<p><strong>现场以 Servo Studio 调试软件界面上显示的参数名和单位为准。</strong></p>
+
+<h3>13.2 地址编号冲突</h3>
+<ul>
+  <li><strong>电流环增益</strong>：调试手册写 <code>0x2000.Sub.13</code>，对象字典里 <code>2000.13</code> 是速度环调制频率，而叫「电流环增益」的是 <code>2000.09</code>（Phase Current Gain）和 <code>2000.15</code>（Acr Gain）。<strong>哪个是当前固件版本下生效的地址，不能确定。</strong></li>
+  <li><strong>报警码提到的地址</strong>：手册写 <code>0x200A.05</code>（过速阈值）和 <code>0x200A.08</code>（位置偏差阈值），字典对应的是 <code>200A.06</code> 和 <code>200A.09</code>。推断是 0-based/1-based 差异，<strong>但未经官方确认。</strong></li>
+</ul>
+
+<h3>13.3 无文档说明的参数</h3>
+<p>以下参数在现有资料里<strong>只有名字，没有作用说明</strong>，本手册的「干什么用」是通用原理推断，请谨慎：</p>
+<ul>
+  <li><code>0x2000.09</code> Phase Current Gain（相电流增益）</li>
+  <li><code>0x2000.12/.13/.14</code> 电流/速度/位置环调制频率（分频系数的换算方式不明）</li>
+  <li><code>0x2005.02</code> 速度前馈来源、<code>0x2006.04</code> 转矩前馈来源（枚举值含义不明）</li>
+  <li><code>0x2008.07~.12</code> 增益切换全套（触发条件、阈值、滞环的取值不明）</li>
+  <li><code>0x2008.22</code> PI-IP 控制系数</li>
+  <li><code>0x2008.20/.21</code> 速度反馈滤波设置 / 关断频率</li>
+  <li><code>0x2009.21/.22</code> 转矩扰动补偿增益 / 滤波时间</li>
+  <li><code>0x2009.23~.27</code> 低频振动抑制相关</li>
+</ul>
+
+<h3>13.4 跨产品线借鉴的边界</h3>
+<p>第 5、6、10 章里带 <span class="tag t-ref">跨线参考</span> 的因果表来自 <strong>RGD 电爪 PID 调参文档</strong>。电爪是直驱小惯量、寄存器在 0x1204-0x120c，和 SAC-NP2 + 伺服电机的场景不是一回事。</p>
+<p><strong>三环的因果方向（P 大了会抖、I 小了会晃这类）是通用的，可以借鉴；但具体数值、调整步长不能照搬。</strong></p>
+
+<h3>13.5 建议向厂家 / 资深 FAE 补齐的内容</h3>
+<ol>
+  <li>Servo Studio 增益配置界面的<strong>完整截图 + 每个参数的单位与推荐范围</strong>；</li>
+  <li>速度前馈（0x2008.14/15）<strong>官方调参指引</strong>——目前完全没有；</li>
+  <li>陷波滤波器频率的<strong>单位与典型取值示例</strong>，以及配合 FFT 找共振点的操作 SOP；</li>
+  <li>各机型（音圈 / 直线 / 旋转 / 电缸外置驱动器版）<strong>对应的刚性等级推荐值</strong>；</li>
+  <li>确认电流环增益与报警码地址的<strong>正确编号口径</strong>。</li>
+</ol>
+
+<footer>
+  <strong>SAC-NP2 伺服调参手册（新人学习版）</strong> — 编制 2026-10-08<br>
+  资料来源：SAC_2Axis_V1.7.2 对象字典 xlsx ｜ SAC-NP2 EtherCAT型双轴驱动器产品操作手册 Ver-M-1.00.12（2025-10-07）｜ SAC-N2 电机整定参考手册 20260818 ｜ 大寰电机调试SOP V1.1 ｜ RGD夹爪PID调参文档 20261008（跨线参考）｜ 华东工单案例库<br>
+  本文档中标注「不能确定」的内容未经官方确认，现场使用请以 Servo Studio 软件界面及厂家最新资料为准。
+</footer>
+
+</div>
+</body>
+</html>
